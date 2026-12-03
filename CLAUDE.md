@@ -19,10 +19,28 @@ user's own), weight, CSV export and backups. Web at `/Food/`, APK on the
 
 ## Open Food Facts
 
-`src/offc.js` talks to Open Food Facts from the browser. Barcode lookup uses
-`world.openfoodfacts.org/api/v2/product/<code>.json`. Every request has a
-10 s timeout, and any network failure is shown as "Could not reach Open Food
-Facts". To call these hosts from a cloud session, the session must run in the
+`src/offc.js` talks to Open Food Facts from the browser:
+
+- **Text search** uses `search.openfoodfacts.org/search`, with the country as
+  a filter inside the query (`countries:"en:romania"`; `countries_tags` is
+  rejected). It widens to worldwide only when the country search finds
+  nothing at all. Don't go back to `world.openfoodfacts.org/cgi/search.pl`:
+  in December 2026 it returned 503 on most tries, and its 503s carry no CORS
+  header, so browsers see a network error.
+- **The search index lacks `nutriments` for many products** that do have
+  them. The top 8 hits without them are fetched one by one from
+  `/api/v2/product/<code>.json` (4 at a time, cached for the session); the
+  rest show "Tap to load nutrition". The bulk `/api/v2/search?code=a,b,c`
+  call failed on 9 of 12 tries, and product reads are rate-limited per IP
+  (429), so don't raise the cap or shorten the 700 ms search debounce in
+  `FoodPicker.jsx` without measuring.
+- **Barcode lookup** uses the same product endpoint.
+- **Errors:** every request has a 10 s timeout. Network errors and 5xx get one
+  retry; timeouts and 4xx don't. Offline says so; any other failure says Open
+  Food Facts isn't responding, since a 5xx without CORS looks like a network
+  error and the browser can't tell them apart.
+
+To call these hosts from a cloud session, the session must run in the
 "Life Architecture suite" environment, which allows `world.openfoodfacts.org`
 and `search.openfoodfacts.org`; the Default environment blocks them.
 
