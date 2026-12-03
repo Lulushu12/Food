@@ -4,6 +4,7 @@ import { RESTAURANT_FOODS } from "./recipes/restaurant.js";
 import { GOALS } from "./tdee.js";
 import { cleanPct } from "./targets.js";
 import { APPEARANCE_DEFAULT, cleanAppearance } from "./themes.js";
+import { cleanProfile } from "./needs.js";
 
 export const STORAGE_KEY = "calories-v1";
 
@@ -43,6 +44,9 @@ export function defaults() {
       // How a proposal sets protein: "bw" from body weight, "pct" from the split.
       proteinRule: "bw",
       appearance: { ...APPEARANCE_DEFAULT },
+      // Answers from the guided setup (needs.js), and whether it was offered.
+      profile: null,
+      setupSeen: false,
       updatedAt: 0,
     },
   };
@@ -229,6 +233,8 @@ export function normalize(store) {
     macroPreset: typeof s.macroPreset === "string" ? s.macroPreset : "balanced",
     proteinRule: s.proteinRule === "pct" ? "pct" : "bw",
     appearance: cleanAppearance(s.appearance),
+    profile: cleanProfile(s.profile),
+    setupSeen: !!s.setupSeen,
   };
 
   const tombstones = { foods: cleanStamps(store.tombstones?.foods), templates: cleanStamps(store.tombstones?.templates) };

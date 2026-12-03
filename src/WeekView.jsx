@@ -8,7 +8,7 @@ import EnergyCard from "./EnergyCard.jsx";
 
 const ADHERENCE_BAND = 0.1;
 
-export default function WeekView({ logs, weights, targets, endDate, today, onBack, goal, onGoal, onApply, onEstimate, split }) {
+export default function WeekView({ logs, weights, targets, endDate, today, onBack, goal, onGoal, onApply, onEstimate, split, formula, onSetup }) {
   const [est] = useState(() => estimateExpenditure({ logs, weights, today }));
   useEffect(() => {
     onEstimate?.(est);
@@ -131,7 +131,7 @@ export default function WeekView({ logs, weights, targets, endDate, today, onBac
         )}
       </div>
       <h2>Energy target</h2>
-      <EnergyCard est={est} goal={goal} targets={targets} today={today} onGoal={onGoal} onApply={onApply} split={split} />
+      <EnergyCard est={est} goal={goal} targets={targets} today={today} onGoal={onGoal} onApply={onApply} split={split} formula={formula} onSetup={onSetup} />
       <div className="card">
         {days
           .slice()

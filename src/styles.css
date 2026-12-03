@@ -1279,3 +1279,83 @@ h2 {
   font-weight: 800;
   margin: 6px 2px 4px;
 }
+
+/* Guided setup */
+.setup-dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: -4px 0 14px;
+}
+.setup-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface2);
+}
+.setup-dots span.on {
+  background: var(--accent);
+}
+.setup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.setup-title {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 6px 2px 4px;
+}
+.setup-text {
+  font-size: 16px;
+  line-height: 1.45;
+  margin: 0 2px;
+}
+.setup-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.setup-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 22px;
+}
+.setup-skip {
+  padding: 12px;
+}
+.setup-big {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 8px 0 4px;
+}
+.setup-big-num {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.setup-big-unit {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.setup-why p {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+.setup-why p:last-child {
+  margin-bottom: 0;
+}
+.linkbtn.inline {
+  display: inline;
+  padding: 0;
+  min-height: 0;
+  font-weight: 700;
+  color: var(--accent2);
+}

@@ -28,6 +28,7 @@ export default function TodayView({
   onOpenWeek,
   onOpenNutrients,
   weekSummary,
+  onSetup,
   onCloseOverlay,
   logsFor,
   onUpdateEntry,
@@ -94,7 +95,7 @@ export default function TodayView({
       <DayNav date={date} today={today} onDate={onStepDate} label={fmtDateHeader(date, today)} />
 
       <div className="card">
-        <Remaining totals={totals} targets={targets} left={left} />
+        <Remaining totals={totals} targets={targets} left={left} onSetup={onSetup} />
         {MACRO_KEYS.map((m) => (
           <MacroLeft key={m.key} m={m} eaten={totals[m.key]} target={targets[m.key]} left={left[m.key]} />
         ))}
@@ -213,7 +214,7 @@ export default function TodayView({
 const RING_R = 80;
 const RING_C = 2 * Math.PI * RING_R;
 
-function Remaining({ totals, targets, left }) {
+function Remaining({ totals, targets, left, onSetup }) {
   const eaten = Math.round(totals.kcal);
   const has = left.kcal != null;
   const over = has && left.kcal < 0;
@@ -245,9 +246,16 @@ function Remaining({ totals, targets, left }) {
           </div>
         </div>
       </div>
-      <div className="remain-eq muted">
-        {has ? `${targets.kcal} target − ${eaten} eaten` : "Want to see what's left? Set a calorie target in Settings."}
-      </div>
+      {has ? (
+        <div className="remain-eq muted">{`${targets.kcal} target − ${eaten} eaten`}</div>
+      ) : (
+        <div className="remain-eq">
+          <span className="muted">Want to see what's left? </span>
+          <button type="button" className="linkbtn inline" onClick={onSetup}>
+            Find your starting point
+          </button>
+        </div>
+      )}
     </div>
   );
 }

@@ -14,6 +14,9 @@ import { weekLine } from "./summary.js";
 import TodayView from "./TodayView.jsx";
 import WeekView from "./WeekView.jsx";
 import NutrientsView from "./NutrientsView.jsx";
+import SetupView from "./SetupView.jsx";
+import { estimateNeeds } from "./needs.js";
+import { weightSummary } from "./weight.js";
 import FoodsView from "./FoodsView.jsx";
 import RecipesView from "./RecipesView.jsx";
 import WeightView from "./WeightView.jsx";
@@ -52,6 +55,7 @@ function firstLevel(v, store) {
     if (v.screen === "picker" && MEALS.includes(v.meal)) return { tab: "today", screen: "picker", meal: v.meal, step: "list", d: 1 };
     if (v.screen === "week") return { tab: "today", screen: "week", d: 1 };
     if (v.screen === "nutrients") return { tab: "today", screen: "nutrients", d: 1 };
+    if (v.screen === "setup") return { tab: "today", screen: "setup", d: 1 };
     return null;
   }
   if (v.tab === "foods" && v.screen === "edit") {
@@ -140,8 +144,33 @@ export default function App() {
       const lvl = firstLevel(v, storeRef.current);
       replace({ tab: v.tab });
       if (lvl) nav(lvl);
+      return;
     }
+    // First launch with no calorie target: offer the guided setup once.
+    const s = storeRef.current.settings;
+    if (v.tab === "today" && !s.setupSeen && !(s.targets.kcal > 0)) nav({ tab: "today", screen: "setup", d: 1 });
   }, []);
+
+  const openSetup = () => nav({ tab: v.tab, screen: "setup", d: 1, ...(v.tab !== "today" ? { f: 1 } : {}) });
+  const latestKg = weightSummary(store.weights).trend;
+  const formula = estimateNeeds(store.settings.profile, store.settings.goal, latestKg);
+  const finishSetup = ({ profile, goal, targets }) => {
+    const prev = store.settings;
+    setSettings({ profile, goal, targets, setupSeen: true });
+    if (!store.weights[today] && profile.weightKg > 0) {
+      const kg = Math.round(profile.weightKg * 10) / 10;
+      setStore((s) => ({ ...s, weights: { ...s.weights, [today]: { kg, updatedAt: Date.now() } } }));
+    }
+    back();
+    toast(`You're set: ${targets.kcal} kcal a day to start. Change it any time in Settings.`, {
+      action: { label: "Undo", onClick: () => setSettings({ profile: prev.profile, goal: prev.goal, targets: prev.targets }) },
+      duration: 6000,
+    });
+  };
+  const closeSetup = () => {
+    if (!store.settings.setupSeen) setSettings({ setupSeen: true });
+    back();
+  };
 
   const goTab = (t) => {
     if (t === v.tab && !v.screen) return;
@@ -478,6 +507,17 @@ export default function App() {
         onApplyTemplate={(tpl) => applyTemplate(v.meal, tpl, v.d)}
       />
     );
+  } else if (v.screen === "setup") {
+    page = (
+      <SetupView
+        profile={store.settings.profile}
+        goal={store.settings.goal}
+        latestKg={latestKg}
+        split={{ pct: store.settings.macroPct, rule: store.settings.proteinRule }}
+        onDone={finishSetup}
+        onClose={closeSetup}
+      />
+    );
   } else if (v.tab === "today" && v.screen === "nutrients") {
     page = (
       <NutrientsView
@@ -503,6 +543,8 @@ export default function App() {
         onApply={applyTargets}
         onEstimate={saveEstimate}
         split={{ pct: store.settings.macroPct, rule: store.settings.proteinRule }}
+        formula={formula}
+        onSetup={openSetup}
       />
     );
   } else if (v.tab === "today") {
@@ -530,6 +572,7 @@ export default function App() {
         onOpenWeek={() => nav({ tab: "today", screen: "week", d: 1 })}
         onOpenNutrients={() => nav({ tab: "today", screen: "nutrients", d: 1 })}
         weekSummary={weekLine(store.logs, today, store.settings.targets.kcal)}
+        onSetup={openSetup}
         onCloseOverlay={back}
         logsFor={(date) => store.logs[date] || emptyDayLogs()}
         onUpdateEntry={(date, meal, id, patch) => updateLogEntry(date, meal, id, patch)}
@@ -587,7 +630,15 @@ export default function App() {
     );
   } else {
     page = (
-      <SettingsView store={store} today={today} onRestore={restoreBackup} setSettings={setSettings} onApplyTargets={applyTargets} />
+      <SettingsView
+        store={store}
+        today={today}
+        onRestore={restoreBackup}
+        setSettings={setSettings}
+        onApplyTargets={applyTargets}
+        formula={formula}
+        onSetup={openSetup}
+      />
     );
   }
 
