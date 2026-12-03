@@ -91,7 +91,17 @@ export function matchesQuery(f, q) {
     .every((w) => hay.includes(w));
 }
 
+// Recipe entries are quick entries whose grams / 100 is the number of servings.
+export function servingsOf(e) {
+  return e.recipeId && e.quick ? Math.round(((Number(e.grams) || 0) / 100) * 100) / 100 : null;
+}
+
 export function entryLabel(e) {
+  const sv = servingsOf(e);
+  if (sv != null) {
+    const what = `${sv} ${sv === 1 ? "serving" : "servings"}`;
+    return e.eatenAt ? `${e.eatenAt} · ${what}` : what;
+  }
   if (e.quick) return e.eatenAt ? `${e.eatenAt} · Quick add` : "Quick add";
   if (e.eatenAt) return `${e.eatenAt} · ${e.pieces ? `${e.pieces} pc · ${Math.round(e.grams)} g` : `${Math.round(e.grams)} g`}`;
   if (e.pieces) return `${e.pieces} pc · ${Math.round(e.grams)} g`;
