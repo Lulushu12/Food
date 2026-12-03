@@ -39,22 +39,32 @@ export const MACRO_KEYS = [
 ];
 
 // Stacked bar of where calories come from. split: from macroSplit().
-export function MacroSplitBar({ split, caption = "Calories from" }) {
+// goal (optional): the split of the targets, shown next to each share and as
+// tick marks on the bar where each goal share ends.
+export function MacroSplitBar({ split, caption = "Calories from", goal = null }) {
   if (!split) return null;
-  const text = MACRO_KEYS.map((m) => `${m.label} ${split[m.key]}%`).join(" · ");
+  const text = MACRO_KEYS.map((m) => `${m.label} ${split[m.key]}%${goal ? ` (goal ${goal[m.key]}%)` : ""}`).join(" · ");
+  const ticks = goal ? [goal.protein, goal.protein + goal.carbs] : [];
   return (
     <div className="msplit">
-      <div className="msplit-track" role="img" aria-label={`${caption}: ${text}`}>
-        {MACRO_KEYS.map((m) =>
-          split[m.key] > 0 ? <span key={m.key} className={`msplit-seg mac-${m.key}`} style={{ width: `${split[m.key]}%` }} /> : null
-        )}
+      <div className="msplit-wrap">
+        <div className="msplit-track" role="img" aria-label={`${caption}: ${text}`}>
+          {MACRO_KEYS.map((m) =>
+            split[m.key] > 0 ? <span key={m.key} className={`msplit-seg mac-${m.key}`} style={{ width: `${split[m.key]}%` }} /> : null
+          )}
+        </div>
+        {ticks.map((t, i) => (
+          <span key={i} className="msplit-tick" style={{ left: `${t}%` }} aria-hidden="true" />
+        ))}
       </div>
       <div className="msplit-legend" aria-hidden="true">
         <span className="muted">{caption}</span>
         {MACRO_KEYS.map((m) => (
           <span key={m.key} className="msplit-item">
             <span className={`msplit-dot mac-${m.key}`} />
-            {m.label} {split[m.key]}%
+            <span>
+              {m.label} {split[m.key]}%{goal ? <span className="muted"> / {goal[m.key]}%</span> : null}
+            </span>
           </span>
         ))}
       </div>

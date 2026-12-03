@@ -8,6 +8,7 @@ import { MEAL_LABELS } from "./storage.js";
 import { fmtDateHeader } from "./dateUtils.js";
 import { quickItem } from "./templates.js";
 import FoodEditor from "./FoodEditor.jsx";
+import { remaining, leftText } from "./targets.js";
 import BarcodeScanner from "./BarcodeScanner.jsx";
 
 // Each online search can fetch up to 8 products, and Open Food Facts limits
@@ -81,6 +82,8 @@ export default function FoodPicker({
   onToggleFavorite,
   onAdd,
   onApplyTemplate,
+  targets,
+  eaten,
 }) {
   const meal = view.meal;
   const step = view.step === "log" && !food ? "list" : view.step || "list";
@@ -254,6 +257,8 @@ export default function FoodPicker({
         onBack={back}
         onAdd={onAdd}
         onStar={() => onToggleFavorite(food.id)}
+        targets={targets}
+        eaten={eaten}
       />
     );
   }
@@ -421,7 +426,34 @@ export default function FoodPicker({
   );
 }
 
-function LogStep({ food, meal, subtitle, onBack, onAdd, onStar }) {
+// What would be left of the day's targets with this amount added.
+function AfterAdding({ eaten, add, targets }) {
+  if (!targets || !eaten) return null;
+  const left = remaining(
+    { kcal: eaten.kcal + add.kcal, protein: eaten.protein + add.protein, carbs: eaten.carbs + add.carbs, fat: eaten.fat + add.fat },
+    targets
+  );
+  const parts = [
+    ["kcal", "", " kcal"],
+    ["protein", "P ", " g"],
+    ["carbs", "C ", " g"],
+    ["fat", "F ", " g"],
+  ].filter(([k]) => left[k] != null);
+  if (!parts.length) return null;
+  return (
+    <div className="after" aria-live="polite">
+      <span className="after-title">After adding this</span>
+      {parts.map(([k, pre, unit]) => (
+        <span key={k} className={left[k] < 0 && k !== "protein" ? "over-text" : undefined}>
+          {pre}
+          {leftText(left[k], unit)}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function LogStep({ food, meal, subtitle, onBack, onAdd, onStar, targets, eaten }) {
   const pw = food.isPiece ? food.pieceWeight || 0 : 0;
   const initial = pw > 0 ? (food.lastPieces ?? 1) * pw : food.lastGrams ?? 100;
   const [grams, setGrams] = useState(Math.round(initial * 10) / 10);
@@ -509,6 +541,7 @@ function LogStep({ food, meal, subtitle, onBack, onAdd, onStar }) {
             ))}
           </div>
         )}
+        <AfterAdding eaten={eaten} add={macros} targets={targets} />
       </div>
 
       <button

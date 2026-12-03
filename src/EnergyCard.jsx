@@ -8,7 +8,8 @@ function whenLabel(date, today) {
 
 export default function EnergyCard({ est, goal, targets, today, onGoal, onApply, stale }) {
   const proposal = proposeTargets(est, goal);
-  const same = proposal && proposal.kcal === targets.kcal && (proposal.protein == null || proposal.protein === targets.protein);
+  const same =
+    proposal && ["kcal", "protein", "carbs", "fat"].every((k) => proposal[k] === targets[k]);
   return (
     <div className="card energy">
       <div className="energy-head">
@@ -49,11 +50,9 @@ export default function EnergyCard({ est, goal, targets, today, onGoal, onApply,
         <div className="energy-proposal">
           <span>
             Proposed: <strong>{proposal.kcal} kcal</strong>
-            {proposal.protein != null && (
-              <>
-                , <strong>{proposal.protein} g protein</strong>
-              </>
-            )}
+            <span className="hint small energy-split">
+              P {proposal.protein} g · C {proposal.carbs} g · F {proposal.fat} g
+            </span>
           </span>
           <button type="button" className="bigbtn small" disabled={same} onClick={() => onApply(proposal)}>
             {same ? "Applied" : "Apply"}
