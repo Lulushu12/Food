@@ -53,6 +53,21 @@ export function dayTotals(dayLogs) {
   return t;
 }
 
+// Share of calories from protein, carbs and fat (4, 4 and 9 kcal per gram),
+// as whole percentages that add up to 100. Based on the macros themselves,
+// not on logged calories, which can include alcohol or quick adds without
+// macros. null when there are no macros.
+export function macroSplit({ protein = 0, carbs = 0, fat = 0 } = {}) {
+  const kp = Math.max(0, protein) * 4;
+  const kc = Math.max(0, carbs) * 4;
+  const kf = Math.max(0, fat) * 9;
+  const sum = kp + kc + kf;
+  if (!(sum > 0)) return null;
+  const p = Math.round((kp / sum) * 100);
+  const c = Math.round((kc / sum) * 100);
+  return { protein: p, carbs: c, fat: Math.max(0, 100 - p - c) };
+}
+
 export function roundTotals(t) {
   const r = (v) => Math.round(v * 10) / 10;
   return { kcal: Math.round(t.kcal), protein: r(t.protein), carbs: r(t.carbs), fat: r(t.fat) };

@@ -32,6 +32,36 @@ export function ProgressBar({ label, value, target, unit }) {
   );
 }
 
+export const MACRO_KEYS = [
+  { key: "protein", label: "Protein", short: "P" },
+  { key: "carbs", label: "Carbs", short: "C" },
+  { key: "fat", label: "Fat", short: "F" },
+];
+
+// Stacked bar of where calories come from. split: from macroSplit().
+export function MacroSplitBar({ split, caption = "Calories from" }) {
+  if (!split) return null;
+  const text = MACRO_KEYS.map((m) => `${m.label} ${split[m.key]}%`).join(" · ");
+  return (
+    <div className="msplit">
+      <div className="msplit-track" role="img" aria-label={`${caption}: ${text}`}>
+        {MACRO_KEYS.map((m) =>
+          split[m.key] > 0 ? <span key={m.key} className={`msplit-seg mac-${m.key}`} style={{ width: `${split[m.key]}%` }} /> : null
+        )}
+      </div>
+      <div className="msplit-legend" aria-hidden="true">
+        <span className="muted">{caption}</span>
+        {MACRO_KEYS.map((m) => (
+          <span key={m.key} className="msplit-item">
+            <span className={`msplit-dot mac-${m.key}`} />
+            {m.label} {split[m.key]}%
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const FOCUSABLE = 'button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
 export function Modal({ onClose, children, title, sheet = false }) {

@@ -3,6 +3,101 @@
 :root {
   --accent: #84cc16;
   --accent-ink: #0c1403;
+  --mac-protein: #38bdf8;
+  --mac-carbs: #f59e0b;
+  --mac-fat: #c084fc;
+}
+
+.mac-protein {
+  background: var(--mac-protein);
+  fill: var(--mac-protein);
+}
+.mac-carbs {
+  background: var(--mac-carbs);
+  fill: var(--mac-carbs);
+}
+.mac-fat {
+  background: var(--mac-fat);
+  fill: var(--mac-fat);
+}
+.msplit {
+  margin: 6px 0 10px;
+}
+.msplit-track {
+  display: flex;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--surface2);
+  gap: 2px;
+}
+.msplit-seg {
+  height: 100%;
+}
+.msplit-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 12.5px;
+  margin-top: 5px;
+}
+.msplit-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.msplit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.mealmacros {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.macrotable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.macrotable th {
+  text-align: right;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 0 0 6px;
+}
+.macrotable th:first-child,
+.macrotable td:first-child {
+  text-align: left;
+}
+.macrotable td {
+  text-align: right;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+}
+.macrotable tbody th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+}
+.macrotable .msplit-dot {
+  display: inline-block;
+  margin-right: 6px;
+}
+.macro-off {
+  color: var(--gold);
 }
 
 .page-tabs {

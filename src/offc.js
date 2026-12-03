@@ -173,12 +173,13 @@ async function getJson(url, signal) {
   }
 }
 
-// One retry for failures that might be transient: network, timeout, 5xx.
+// One retry for failures that might be transient: network errors and 5xx.
+// Not after a timeout: that would make the user wait 20 s for the error.
 async function getJsonRetry(url, signal) {
   try {
     return await getJson(url, signal);
   } catch (e) {
-    if (signal?.aborted || (e?.kind === "http" && e.status < 500)) throw e;
+    if (signal?.aborted || e?.kind === "timeout" || (e?.kind === "http" && e.status < 500)) throw e;
     await new Promise((r) => setTimeout(r, 600));
     if (signal?.aborted) throw e;
     return getJson(url, signal);
@@ -274,9 +275,12 @@ export async function searchFoods(query, { country = "ro", signal } = {}) {
   try {
     let r = await searchOnce(q, country, signal);
     let widened = false;
-    if (r.items.length === 0 && country) {
+    // Widen only when the country search found nothing at all: products found
+    // without nutrition data stay listed so the user can complete them, and no
+    // second round of product requests is spent.
+    if (r.items.length === 0 && r.missing.length === 0 && country) {
       const world = await searchOnce(q, "", signal);
-      if (world.items.length > 0) {
+      if (world.items.length > 0 || world.missing.length > 0) {
         r = world;
         widened = true;
       }
