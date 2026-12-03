@@ -29,7 +29,7 @@ function Badges({ food, saved }) {
   return (
     <>
       {saved && <span className="tag tag-ok">Saved</span>}
-      {food.macrosIncomplete && <span className="tag tag-warn">Macros incomplete</span>}
+      {food.macrosIncomplete && <span className="tag tag-warn">Some macros missing</span>}
       {food.nutriscore && <span className={`tag ns ns-${food.nutriscore}`}>Nutri {food.nutriscore.toUpperCase()}</span>}
       {food.nova && <span className="tag">NOVA {food.nova}</span>}
     </>
@@ -355,7 +355,7 @@ export default function FoodPicker({
       <div className="flabel">{q ? "Your foods" : "Favourites and recent"}</div>
       {local.length === 0 && (
         <p className="hint small">
-          {q ? "No saved foods match." : "No foods yet. Search, scan a barcode, or add a custom food."}
+          {q ? "None of your saved foods match." : "Your foods will live here. Search, scan a barcode or add your own."}
         </p>
       )}
       {local.map((f) => (
@@ -370,7 +370,7 @@ export default function FoodPicker({
           {remote.status === "loading" && <p className="hint small">Searching…</p>}
           {remote.status === "error" && <p className="warn">{remote.error}</p>}
           {remote.status === "done" && remote.items.length === 0 && !remote.missing?.length && (
-            <p className="hint small">No online results.</p>
+            <p className="hint small">Nothing found online. Try fewer or different words.</p>
           )}
           {remote.status === "done" && remote.widened && (
             <p className="hint small">No results for your country, showing worldwide.</p>
@@ -495,7 +495,7 @@ function LogStep({ food, meal, subtitle, onBack, onAdd, onStar, targets, eaten }
         </p>
       )}
       {food.macrosIncomplete && (
-        <p className="warn">Open Food Facts is missing protein, carbs or fat for this product. Missing values count as 0.</p>
+        <p className="warn">Open Food Facts doesn't have all the macros for this one. The missing ones count as 0.</p>
       )}
 
       <div className="chips">

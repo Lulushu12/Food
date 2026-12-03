@@ -44,6 +44,19 @@ To call these hosts from a cloud session, the session must run in the
 "Life Architecture suite" environment, which allows `world.openfoodfacts.org`
 and `search.openfoodfacts.org`; the Default environment blocks them.
 
+## Look and feel
+
+Colours come from `src/themes.js` (4 light and 5 dark themes, picked in
+Settings, "Match phone" by default), applied as CSS variables on `<html>`
+before the first render (`main.jsx`) and on every change (`App.jsx`). The
+shared `src/shared/tokens.css` is only the fallback underneath, so change a
+theme there, not in the shared files. Macro colours are the same across all
+light themes and across all dark themes. Going over a target is amber
+(`--amber`), never the error red. The typeface is Nunito, bundled from
+`@fontsource-variable/nunito` (latin and latin-ext only) so it works offline.
+Interface text is English for now; a switchable Romanian version is planned,
+so keep new wording in plain strings that are easy to pull out later.
+
 ## Shared code is vendored here
 
 Unlike the other apps, Food carries its own copy of the shared package in

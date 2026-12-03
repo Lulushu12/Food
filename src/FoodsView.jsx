@@ -87,7 +87,7 @@ export default function FoodsView({
               {f.brand ? `${f.brand} · ` : ""}
               {Math.round(f.kcal100)} kcal · P {fmtNum(f.protein100)}g · C {fmtNum(f.carbs100)}g · F {fmtNum(f.fat100)}g
               <span className="tag">{f.source === "off" ? "OFF" : "custom"}</span>
-              {f.macrosIncomplete && <span className="tag tag-warn">Macros incomplete</span>}
+              {f.macrosIncomplete && <span className="tag tag-warn">Some macros missing</span>}
             </span>
           </button>
           <IconButton

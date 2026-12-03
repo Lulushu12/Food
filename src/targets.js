@@ -57,3 +57,38 @@ export function leftText(left, unit = " g") {
   const v = Math.round(Math.abs(left));
   return left >= 0 ? `${v}${unit} left` : `${v}${unit} over`;
 }
+
+// Split templates for % mode: shares of calories from protein, carbs, fat.
+export const MACRO_PRESETS = [
+  { id: "balanced", name: "Balanced", note: "A good default for most days.", pct: { protein: 30, carbs: 40, fat: 30 } },
+  { id: "protein", name: "Higher protein", note: "For building or keeping muscle while losing weight.", pct: { protein: 40, carbs: 30, fat: 30 } },
+  { id: "lowcarb", name: "Lower carb", note: "Fewer carbs, more fat and protein.", pct: { protein: 35, carbs: 25, fat: 40 } },
+  { id: "endurance", name: "Endurance", note: "More carbs for long runs, rides or swims.", pct: { protein: 20, carbs: 55, fat: 25 } },
+];
+
+// Protein from body weight: the weight trend times the goal's g/kg.
+export function bodyWeightProtein(trendKg, proteinPerKg) {
+  return trendKg > 0 && proteinPerKg > 0 ? round5(trendKg * proteinPerKg) : null;
+}
+
+// Grams for a calorie target.
+// - % mode (pct set): rule "bw" with a known weight takes protein from body
+//   weight, and carbs and fat share the remaining calories in the split's
+//   carbs:fat ratio; otherwise all three come from the split.
+// - grams mode (pct null): protein from body weight ("bw") or 25% of calories,
+//   fat 30%, carbs the rest (splitTargets).
+export function targetsFor(kcal, { pct = null, rule = "bw", bwProtein = null } = {}) {
+  if (!(kcal > 0)) return { kcal: 0, protein: 0, carbs: 0, fat: 0 };
+  const useBw = rule === "bw" && bwProtein > 0;
+  if (!pct) return splitTargets(kcal, useBw ? bwProtein : null);
+  if (!useBw) return { kcal, ...gramsFromPct(kcal, pct) };
+  const rest = Math.max(0, kcal - bwProtein * 4);
+  const cf = (Number(pct.carbs) || 0) + (Number(pct.fat) || 0);
+  const carbShare = cf > 0 ? pct.carbs / cf : 0.5;
+  return {
+    kcal,
+    protein: bwProtein,
+    carbs: Math.round((rest * carbShare) / 4),
+    fat: Math.round((rest * (1 - carbShare)) / 9),
+  };
+}

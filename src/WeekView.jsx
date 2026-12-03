@@ -8,7 +8,7 @@ import EnergyCard from "./EnergyCard.jsx";
 
 const ADHERENCE_BAND = 0.1;
 
-export default function WeekView({ logs, weights, targets, endDate, today, onBack, goal, onGoal, onApply, onEstimate }) {
+export default function WeekView({ logs, weights, targets, endDate, today, onBack, goal, onGoal, onApply, onEstimate, split }) {
   const [est] = useState(() => estimateExpenditure({ logs, weights, today }));
   useEffect(() => {
     onEstimate?.(est);
@@ -84,7 +84,7 @@ export default function WeekView({ logs, weights, targets, endDate, today, onBac
         </div>
         <div className="stat card">
           <span className="stat-val">{onTarget == null ? "n/a" : `${onTarget}/${logged.length}`}</span>
-          <span className="stat-label">{onTarget == null ? "Set a calorie target" : "Days within 10% of target"}</span>
+          <span className="stat-label">{onTarget == null ? "Set a calorie target" : "Days close to your target"}</span>
         </div>
         <div className="stat card">
           <span className="stat-val">{rate == null ? "n/a" : `${rate > 0 ? "+" : ""}${rate.toFixed(2)} kg`}</span>
@@ -94,7 +94,7 @@ export default function WeekView({ logs, weights, targets, endDate, today, onBac
       <h2>Macros</h2>
       <div className="card">
         {logged.length === 0 ? (
-          <p className="hint small">No days logged this week.</p>
+          <p className="hint small">Nothing logged this week yet.</p>
         ) : (
           <>
             <table className="macrotable">
@@ -131,7 +131,7 @@ export default function WeekView({ logs, weights, targets, endDate, today, onBac
         )}
       </div>
       <h2>Energy target</h2>
-      <EnergyCard est={est} goal={goal} targets={targets} today={today} onGoal={onGoal} onApply={onApply} />
+      <EnergyCard est={est} goal={goal} targets={targets} today={today} onGoal={onGoal} onApply={onApply} split={split} />
       <div className="card">
         {days
           .slice()

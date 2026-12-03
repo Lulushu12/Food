@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { NumInput } from "@shared/ui.jsx";
 import { fmtDateHeader, addDays } from "./dateUtils.js";
 import { macroSplit, dayTotals, entryMacros, macrosForGrams, entryLabel, piecesForGrams } from "./food.js";
-import { Modal, fmtNum, DayNav, MacroRow, MacroSplitBar, MACRO_KEYS } from "./ui.jsx";
-import { remaining, leftText } from "./targets.js";
+import { Modal, fmtNum, DayNav, MacroRow, MacroSplitBar, MACRO_KEYS, Icon } from "./ui.jsx";
+import { greeting } from "./summary.js";
+import { remaining } from "./targets.js";
 import { MEALS, MEAL_LABELS } from "./storage.js";
 import WaterCard from "./WaterCard.jsx";
 
@@ -26,6 +27,7 @@ export default function TodayView({
   onOpenMenu,
   onOpenWeek,
   onOpenNutrients,
+  weekSummary,
   onCloseOverlay,
   logsFor,
   onUpdateEntry,
@@ -88,6 +90,7 @@ export default function TodayView({
 
   return (
     <div className="page page-tabs">
+      {date === today && <div className="daygreet">{greeting()}</div>}
       <DayNav date={date} today={today} onDate={onStepDate} label={fmtDateHeader(date, today)} />
 
       <div className="card">
@@ -109,7 +112,17 @@ export default function TodayView({
 
       {!archived && (
         <button type="button" className="bigbtn quicklog" onClick={() => onAddFood(defaultMeal)}>
-          + Add to {MEAL_LABELS[defaultMeal]}
+          + Add to {MEAL_LABELS[defaultMeal].toLowerCase()}
+        </button>
+      )}
+
+      {date === today && weekSummary && (
+        <button type="button" className="weekline" onClick={onOpenWeek}>
+          <Icon name="trend" size={24} />
+          <span>
+            {weekSummary.lead && <strong>{weekSummary.lead} </strong>}
+            {weekSummary.text}
+          </span>
         </button>
       )}
 
@@ -134,15 +147,20 @@ export default function TodayView({
         return (
           <section key={meal} className={`mealblock meal-${meal}`} aria-label={MEAL_LABELS[meal]}>
             <div className="mealhead">
-              <h2>
-                {MEAL_LABELS[meal]}
-                {entries.length > 0 && <span className="mealkcal"> · {Math.round(mt.kcal)} kcal</span>}
-                {entries.length > 0 && (
-                  <span className="mealmacros">
-                    P {fmtNum(mt.protein)}g · C {fmtNum(mt.carbs)}g · F {fmtNum(mt.fat)}g
-                  </span>
-                )}
-              </h2>
+              <div className="mealtitle">
+                <span className="mealicon">
+                  <Icon name={meal} size={20} />
+                </span>
+                <h2>
+                  {MEAL_LABELS[meal]}
+                  {entries.length > 0 && <span className="mealkcal"> · {Math.round(mt.kcal)} kcal</span>}
+                  {entries.length > 0 && (
+                    <span className="mealmacros">
+                      P {fmtNum(mt.protein)}g · C {fmtNum(mt.carbs)}g · F {fmtNum(mt.fat)}g
+                    </span>
+                  )}
+                </h2>
+              </div>
               <button
                 type="button"
                 className="iconbtn ghosticon"
@@ -155,7 +173,7 @@ export default function TodayView({
             <div className="card">
               {entries.length === 0 && (
                 <p className="hint small" style={{ margin: "4px 2px" }}>
-                  No entries yet.
+                  Nothing here yet.
                 </p>
               )}
               {entries.map((e) => {
@@ -190,42 +208,61 @@ export default function TodayView({
   );
 }
 
-// Target - eaten = left, as the first thing on the day.
+// Target - eaten = left, as the first thing on the day: a ring with the
+// number in the middle and the sum under it.
+const RING_R = 80;
+const RING_C = 2 * Math.PI * RING_R;
+
 function Remaining({ totals, targets, left }) {
   const eaten = Math.round(totals.kcal);
-  if (left.kcal == null) {
-    return (
-      <div className="remain">
-        <div className="remain-num">
-          {eaten} <span className="remain-unit">kcal eaten</span>
-        </div>
-        <div className="remain-eq muted">Set a calorie target in Settings to see what's left.</div>
-      </div>
-    );
-  }
-  const over = left.kcal < 0;
-  const pct = Math.max(0, Math.min(100, (totals.kcal / targets.kcal) * 100));
+  const has = left.kcal != null;
+  const over = has && left.kcal < 0;
+  const frac = has ? Math.min(1, Math.max(0, totals.kcal / targets.kcal)) : 0;
   return (
     <div className="remain">
-      <div className={"remain-num" + (over ? " over-text" : "")}>
-        {Math.round(Math.abs(left.kcal))} <span className="remain-unit">kcal {over ? "over" : "left"}</span>
+      <div className="ringwrap">
+        <div className="ring">
+          <svg width="188" height="188" viewBox="0 0 188 188" role="img" aria-label={has ? `${eaten} of ${targets.kcal} kcal eaten` : `${eaten} kcal eaten`}>
+            <circle className="ring-track" cx="94" cy="94" r={RING_R} fill="none" strokeWidth="14" />
+            {has && (
+              <circle
+                className={"ring-fill" + (over ? " over" : "")}
+                cx="94"
+                cy="94"
+                r={RING_R}
+                fill="none"
+                strokeWidth="14"
+                strokeLinecap="round"
+                strokeDasharray={RING_C}
+                strokeDashoffset={RING_C * (1 - frac)}
+                transform="rotate(-90 94 94)"
+              />
+            )}
+          </svg>
+          <div className="ring-center">
+            <div className={"ring-num" + (over ? " over-text" : "")}>{has ? Math.round(Math.abs(left.kcal)) : eaten}</div>
+            <div className="ring-unit">{!has ? "kcal eaten today" : over ? "kcal past your target today" : "kcal left to enjoy"}</div>
+          </div>
+        </div>
       </div>
       <div className="remain-eq muted">
-        {targets.kcal} target − {eaten} eaten
-      </div>
-      <div className="pbar-track" role="progressbar" aria-label="Calories" aria-valuemin={0} aria-valuemax={Math.round(targets.kcal)} aria-valuenow={eaten}>
-        <div className={"pbar-fill" + (over ? " over" : "")} style={{ width: `${pct}%` }} />
+        {has ? `${targets.kcal} target − ${eaten} eaten` : "Want to see what's left? Set a calorie target in Settings."}
       </div>
     </div>
   );
 }
 
+// Protein is a goal to reach; carbs and fat are budgets.
 function MacroLeft({ m, eaten, target, left }) {
   const has = target > 0;
-  const over = has && left < 0;
+  const isGoal = m.key === "protein";
+  const over = has && left < 0 && !isGoal;
+  const reached = has && isGoal && left <= 0;
   const pct = has ? Math.max(0, Math.min(100, (eaten / target) * 100)) : 0;
+  const v = has ? Math.round(Math.abs(left)) : 0;
+  const text = !has ? "no target" : reached ? "Goal reached. Nice." : isGoal ? `${v} g to go` : over ? `${v} g past your target` : `${v} g left`;
   return (
-    <div className="mleft">
+    <div className={"mleft" + (reached ? " reached" : "")}>
       <div className="mleft-head">
         <span className="mleft-label">
           <span className={`msplit-dot mac-${m.key}`} />
@@ -235,13 +272,11 @@ function MacroLeft({ m, eaten, target, left }) {
           {fmtNum(eaten)}
           {has ? ` / ${target}` : ""} g
         </span>
-        <span className={"mleft-left" + (over && m.key !== "protein" ? " over-text" : "")}>
-          {has ? leftText(left) : "no target"}
-        </span>
+        <span className={"mleft-left" + (over ? " over-text" : "")}>{text}</span>
       </div>
       {has && (
         <div className="pbar-track thin" role="progressbar" aria-label={m.label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={Math.round(eaten)}>
-          <div className={`pbar-fill mac-${m.key}` + (over && m.key !== "protein" ? " over" : "")} style={{ width: `${pct}%` }} />
+          <div className={`pbar-fill mac-${m.key}` + (over ? " over" : "")} style={{ width: `${pct}%` }} />
         </div>
       )}
     </div>
