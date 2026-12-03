@@ -9,8 +9,10 @@ import { storeDef, STORAGE_KEY, MEALS, MEAL_LABELS, emptyDayLogs, mergeImport, i
 import { addDays } from "./dateUtils.js";
 import { dayTotals, roundTotals } from "./food.js";
 import { TabBar } from "./ui.jsx";
+import { pctFromGrams } from "./targets.js";
 import TodayView from "./TodayView.jsx";
 import WeekView from "./WeekView.jsx";
+import NutrientsView from "./NutrientsView.jsx";
 import FoodsView from "./FoodsView.jsx";
 import RecipesView from "./RecipesView.jsx";
 import WeightView from "./WeightView.jsx";
@@ -48,6 +50,7 @@ function firstLevel(v, store) {
   if (v.tab === "today") {
     if (v.screen === "picker" && MEALS.includes(v.meal)) return { tab: "today", screen: "picker", meal: v.meal, step: "list", d: 1 };
     if (v.screen === "week") return { tab: "today", screen: "week", d: 1 };
+    if (v.screen === "nutrients") return { tab: "today", screen: "nutrients", d: 1 };
     return null;
   }
   if (v.tab === "foods" && v.screen === "edit") {
@@ -398,10 +401,12 @@ export default function App() {
 
   const applyTargets = (proposal) => {
     const prev = store.settings.targets;
-    const next = { ...prev, kcal: proposal.kcal, ...(proposal.protein != null ? { protein: proposal.protein } : {}) };
-    setSettings({ targets: next });
-    toast(`Targets set to ${next.kcal} kcal, ${next.protein} g protein`, {
-      action: { label: "Undo", onClick: () => setSettings({ targets: prev }) },
+    const prevPct = store.settings.macroPct;
+    const next = { kcal: proposal.kcal, protein: proposal.protein, carbs: proposal.carbs, fat: proposal.fat };
+    // In % mode, keep showing percentages: those of the new targets.
+    setSettings({ targets: next, ...(prevPct ? { macroPct: pctFromGrams(next.kcal, next) } : {}) });
+    toast(`Targets set: ${next.kcal} kcal, P ${next.protein} · C ${next.carbs} · F ${next.fat} g`, {
+      action: { label: "Undo", onClick: () => setSettings({ targets: prev, macroPct: prevPct }) },
       duration: 5000,
     });
   };
@@ -452,7 +457,20 @@ export default function App() {
         onSaveFood={saveFood}
         onToggleFavorite={toggleFavorite}
         onAdd={(payload) => addFromPicker(v.meal, payload, v.d)}
+        targets={store.settings.targets}
+        eaten={dayTotals(store.logs[todayDate])}
         onApplyTemplate={(tpl) => applyTemplate(v.meal, tpl, v.d)}
+      />
+    );
+  } else if (v.tab === "today" && v.screen === "nutrients") {
+    page = (
+      <NutrientsView
+        logs={store.logs}
+        targets={store.settings.targets}
+        microTargets={store.settings.microTargets}
+        date={todayDate}
+        today={today}
+        onBack={back}
       />
     );
   } else if (v.tab === "today" && v.screen === "week") {
@@ -493,6 +511,7 @@ export default function App() {
         onOpenEntry={(meal, id) => nav({ tab: "today", screen: "entry", date: todayDate, meal, entryId: id, d: 1 })}
         onOpenMenu={(meal) => nav({ tab: "today", screen: "mealmenu", meal, d: 1 })}
         onOpenWeek={() => nav({ tab: "today", screen: "week", d: 1 })}
+        onOpenNutrients={() => nav({ tab: "today", screen: "nutrients", d: 1 })}
         onCloseOverlay={back}
         logsFor={(date) => store.logs[date] || emptyDayLogs()}
         onUpdateEntry={(date, meal, id, patch) => updateLogEntry(date, meal, id, patch)}

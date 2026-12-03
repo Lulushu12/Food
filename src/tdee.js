@@ -1,6 +1,7 @@
 import { addDays, daysBetween } from "./dateUtils.js";
 import { dayTotals, entryCount } from "./food.js";
 import { emaSeries, sortedWeights, trendAt } from "./weight.js";
+import { splitTargets } from "./targets.js";
 
 export const KCAL_PER_KG = 7700;
 export const WINDOW_DAYS = 21;
@@ -89,5 +90,6 @@ export function proposeTargets(est, goalId) {
   const g = goalById(goalId);
   const kcal = Math.max(1200, Math.round((est.kcal + (KCAL_PER_KG * g.rate) / 7) / 10) * 10);
   const protein = est.trendKg ? Math.round((est.trendKg * g.proteinPerKg) / 5) * 5 : null;
-  return { kcal, protein };
+  // Fat 30% of calories, carbs the rest (protein 25% when there's no weight).
+  return splitTargets(kcal, protein);
 }

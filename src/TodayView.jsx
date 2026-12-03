@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { NumInput } from "@shared/ui.jsx";
 import { fmtDateHeader, addDays } from "./dateUtils.js";
 import { macroSplit, dayTotals, entryMacros, macrosForGrams, entryLabel, piecesForGrams } from "./food.js";
-import { ProgressBar, Modal, fmtNum, DayNav, MacroRow, MacroSplitBar } from "./ui.jsx";
+import { Modal, fmtNum, DayNav, MacroRow, MacroSplitBar, MACRO_KEYS } from "./ui.jsx";
+import { remaining, leftText } from "./targets.js";
 import { MEALS, MEAL_LABELS } from "./storage.js";
 import WaterCard from "./WaterCard.jsx";
 
@@ -24,6 +25,7 @@ export default function TodayView({
   onOpenEntry,
   onOpenMenu,
   onOpenWeek,
+  onOpenNutrients,
   onCloseOverlay,
   logsFor,
   onUpdateEntry,
@@ -32,8 +34,7 @@ export default function TodayView({
   onSaveTemplate,
 }) {
   const totals = archived ? archivedTotals(archived) : dayTotals(dayLogs);
-  const noTargets = targets.kcal <= 0 && targets.protein <= 0 && targets.carbs <= 0 && targets.fat <= 0;
-  const remaining = targets.kcal > 0 ? targets.kcal - totals.kcal : null;
+  const left = remaining(totals, targets);
 
   useEffect(() => {
     if (!highlight) return;
@@ -90,24 +91,16 @@ export default function TodayView({
       <DayNav date={date} today={today} onDate={onStepDate} label={fmtDateHeader(date, today)} />
 
       <div className="card">
-        <ProgressBar label="Calories" value={totals.kcal} target={targets.kcal} unit=" kcal" />
-        <ProgressBar label="Protein" value={totals.protein} target={targets.protein} unit="g" />
-        <ProgressBar label="Carbs" value={totals.carbs} target={targets.carbs} unit="g" />
-        <ProgressBar label="Fat" value={totals.fat} target={targets.fat} unit="g" />
-        <MacroSplitBar split={macroSplit(totals)} />
+        <Remaining totals={totals} targets={targets} left={left} />
+        {MACRO_KEYS.map((m) => (
+          <MacroLeft key={m.key} m={m} eaten={totals[m.key]} target={targets[m.key]} left={left[m.key]} />
+        ))}
+        <MacroSplitBar split={macroSplit(totals)} goal={macroSplit(targets)} />
         <MicroLine totals={totals} targets={microTargets} />
-        {noTargets && (
-          <p className="hint small">
-            Totals: {Math.round(totals.kcal)} kcal · P {fmtNum(totals.protein)}g · C {fmtNum(totals.carbs)}g · F{" "}
-            {fmtNum(totals.fat)}g. Set targets in Settings to see progress bars.
-          </p>
-        )}
         <div className="totals-foot">
-          {remaining != null && (
-            <span className={remaining < 0 ? "over-text" : "muted"}>
-              {remaining >= 0 ? `${Math.round(remaining)} kcal left` : `${Math.round(-remaining)} kcal over`}
-            </span>
-          )}
+          <button type="button" className="linkbtn" onClick={onOpenNutrients}>
+            All nutrients
+          </button>
           <button type="button" className="linkbtn" onClick={onOpenWeek}>
             This week
           </button>
@@ -193,6 +186,64 @@ export default function TodayView({
         );
       })}
       {overlay}
+    </div>
+  );
+}
+
+// Target - eaten = left, as the first thing on the day.
+function Remaining({ totals, targets, left }) {
+  const eaten = Math.round(totals.kcal);
+  if (left.kcal == null) {
+    return (
+      <div className="remain">
+        <div className="remain-num">
+          {eaten} <span className="remain-unit">kcal eaten</span>
+        </div>
+        <div className="remain-eq muted">Set a calorie target in Settings to see what's left.</div>
+      </div>
+    );
+  }
+  const over = left.kcal < 0;
+  const pct = Math.max(0, Math.min(100, (totals.kcal / targets.kcal) * 100));
+  return (
+    <div className="remain">
+      <div className={"remain-num" + (over ? " over-text" : "")}>
+        {Math.round(Math.abs(left.kcal))} <span className="remain-unit">kcal {over ? "over" : "left"}</span>
+      </div>
+      <div className="remain-eq muted">
+        {targets.kcal} target − {eaten} eaten
+      </div>
+      <div className="pbar-track" role="progressbar" aria-label="Calories" aria-valuemin={0} aria-valuemax={Math.round(targets.kcal)} aria-valuenow={eaten}>
+        <div className={"pbar-fill" + (over ? " over" : "")} style={{ width: `${pct}%` }} />
+      </div>
+    </div>
+  );
+}
+
+function MacroLeft({ m, eaten, target, left }) {
+  const has = target > 0;
+  const over = has && left < 0;
+  const pct = has ? Math.max(0, Math.min(100, (eaten / target) * 100)) : 0;
+  return (
+    <div className="mleft">
+      <div className="mleft-head">
+        <span className="mleft-label">
+          <span className={`msplit-dot mac-${m.key}`} />
+          {m.label}
+        </span>
+        <span className="mleft-val">
+          {fmtNum(eaten)}
+          {has ? ` / ${target}` : ""} g
+        </span>
+        <span className={"mleft-left" + (over && m.key !== "protein" ? " over-text" : "")}>
+          {has ? leftText(left) : "no target"}
+        </span>
+      </div>
+      {has && (
+        <div className="pbar-track thin" role="progressbar" aria-label={m.label} aria-valuemin={0} aria-valuemax={target} aria-valuenow={Math.round(eaten)}>
+          <div className={`pbar-fill mac-${m.key}` + (over && m.key !== "protein" ? " over" : "")} style={{ width: `${pct}%` }} />
+        </div>
+      )}
     </div>
   );
 }

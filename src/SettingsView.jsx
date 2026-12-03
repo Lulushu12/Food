@@ -3,12 +3,28 @@ import { NumInput, SettingRow, useToast } from "@shared/ui.jsx";
 import { BackupPanel } from "@shared/BackupPanel.jsx";
 import { validateBackup, STORAGE_KEY } from "./storage.js";
 import { COUNTRIES } from "./offc.js";
+import { MACROS, gramsFromPct, pctFromGrams } from "./targets.js";
 import EnergyCard from "./EnergyCard.jsx";
 import { CSV_TABLES, exportCsv } from "./csv.js";
 
 export default function SettingsView({ store, today, onRestore, setSettings, onApplyTargets }) {
-  const { targets, country, microTargets, water } = store.settings;
-  const setTarget = (k, v) => setSettings({ targets: { ...targets, [k]: v } });
+  const { targets, country, microTargets, water, macroPct } = store.settings;
+  // In % mode the grams follow the calorie target and the percentages.
+  const setTarget = (k, v) => {
+    if (macroPct && k === "kcal") setSettings({ targets: { ...targets, kcal: v, ...gramsFromPct(v, macroPct) } });
+    else setSettings({ targets: { ...targets, [k]: v } });
+  };
+  const setPct = (k, v) => {
+    const pct = { ...macroPct, [k]: v };
+    setSettings({ macroPct: pct, targets: { ...targets, ...gramsFromPct(targets.kcal, pct) } });
+  };
+  const setMode = (mode) => {
+    if (mode === "pct" && !macroPct) setSettings({ macroPct: pctFromGrams(targets.kcal, targets) });
+    if (mode === "g" && macroPct) setSettings({ macroPct: null });
+  };
+  const pctSum = macroPct ? MACROS.reduce((a, m) => a + (Number(macroPct[m]) || 0), 0) : 100;
+  const MACRO_LABEL = { protein: "Protein", carbs: "Carbs", fat: "Fat" };
+  const MACRO_MAX = { protein: 500, carbs: 900, fat: 400 };
   const storageKb = useMemo(() => {
     try {
       const { _recovered, ...rest } = store;
@@ -41,16 +57,43 @@ export default function SettingsView({ store, today, onRestore, setSettings, onA
         <SettingRow label="Calories (kcal)">
           <NumInput value={targets.kcal} onChange={(v) => setTarget("kcal", v)} min={0} max={9000} step={50} label="Calorie target" />
         </SettingRow>
-        <SettingRow label="Protein (g)">
-          <NumInput value={targets.protein} onChange={(v) => setTarget("protein", v)} min={0} max={500} step={5} label="Protein target" />
+        <SettingRow label="Macros in">
+          <div className="chips" role="radiogroup" aria-label="Enter macro targets in">
+            {[
+              ["g", "Grams"],
+              ["pct", "% of kcal"],
+            ].map(([id, label]) => {
+              const on = (id === "pct") === !!macroPct;
+              return (
+                <button
+                  type="button"
+                  key={id}
+                  role="radio"
+                  aria-checked={on}
+                  className={"chip small" + (on ? " sel" : "")}
+                  onClick={() => setMode(id)}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
         </SettingRow>
-        <SettingRow label="Carbs (g)">
-          <NumInput value={targets.carbs} onChange={(v) => setTarget("carbs", v)} min={0} max={900} step={5} label="Carbs target" />
-        </SettingRow>
-        <SettingRow label="Fat (g)">
-          <NumInput value={targets.fat} onChange={(v) => setTarget("fat", v)} min={0} max={400} step={5} label="Fat target" />
-        </SettingRow>
-        {macroKcal > 0 && (
+        {MACROS.map((m) =>
+          macroPct ? (
+            <SettingRow key={m} label={`${MACRO_LABEL[m]} (%)`} hint={`${targets[m]} g`}>
+              <NumInput value={macroPct[m]} onChange={(v) => setPct(m, v)} min={0} max={100} step={5} label={`${MACRO_LABEL[m]} share of calories`} />
+            </SettingRow>
+          ) : (
+            <SettingRow key={m} label={`${MACRO_LABEL[m]} (g)`}>
+              <NumInput value={targets[m]} onChange={(v) => setTarget(m, v)} min={0} max={MACRO_MAX[m]} step={5} label={`${MACRO_LABEL[m]} target`} />
+            </SettingRow>
+          )
+        )}
+        {macroPct && pctSum !== 100 && (
+          <p className="hint small over-text">The percentages add up to {pctSum}%, not 100%.</p>
+        )}
+        {!macroPct && macroKcal > 0 && (
           <p className="hint small">
             Your macro targets add up to {macroKcal} kcal
             {targets.kcal > 0 && Math.abs(macroKcal - targets.kcal) > 50 ? `, ${macroKcal > targets.kcal ? "above" : "below"} the calorie target.` : "."}

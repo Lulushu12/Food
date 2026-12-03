@@ -2,6 +2,7 @@ import { createStore, todayKey } from "@shared/store.js";
 import { dayTotals } from "./food.js";
 import { RESTAURANT_FOODS } from "./recipes/restaurant.js";
 import { GOALS } from "./tdee.js";
+import { cleanPct } from "./targets.js";
 
 export const STORAGE_KEY = "calories-v1";
 
@@ -33,6 +34,9 @@ export function defaults() {
       water: { step: 250, target: 2000, unit: "glass" },
       country: "ro",
       goal: "maintain",
+      // null: macro targets entered in grams. {protein, carbs, fat}: entered
+      // as % of the calorie target; targets holds the grams worked out from it.
+      macroPct: null,
       updatedAt: 0,
     },
   };
@@ -215,6 +219,7 @@ export function normalize(store) {
       unit: s.water?.unit === "ml" ? "ml" : "glass",
     },
     goal: GOALS.some((g) => g.id === s.goal) ? s.goal : "maintain",
+    macroPct: cleanPct(s.macroPct),
   };
 
   const tombstones = { foods: cleanStamps(store.tombstones?.foods), templates: cleanStamps(store.tombstones?.templates) };

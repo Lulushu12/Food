@@ -872,3 +872,113 @@
   font-family: inherit;
   line-height: 1.4;
 }
+
+/* Today: what's left */
+.remain {
+  margin-bottom: 14px;
+}
+.remain-num {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.remain-unit {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.remain-num.over-text .remain-unit {
+  color: var(--danger);
+}
+.remain-eq {
+  font-size: 13px;
+  margin: 2px 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.mleft {
+  margin-bottom: 11px;
+}
+.mleft-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13.5px;
+  margin-bottom: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.mleft-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 74px;
+}
+.mleft-val {
+  color: var(--muted);
+}
+.mleft-left {
+  margin-left: auto;
+  font-weight: 600;
+}
+.pbar-track.thin {
+  height: 6px;
+}
+.pbar-fill.mac-protein {
+  background: var(--mac-protein);
+}
+.pbar-fill.mac-carbs {
+  background: var(--mac-carbs);
+}
+.pbar-fill.mac-fat {
+  background: var(--mac-fat);
+}
+.pbar-fill.over {
+  background: var(--danger);
+}
+.msplit-wrap {
+  position: relative;
+}
+.msplit-tick {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--text);
+  border-radius: 1px;
+}
+.totals-foot .linkbtn {
+  margin-left: 0;
+}
+.energy-split {
+  display: block;
+}
+
+/* Log step: after adding this */
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 13px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.after-title {
+  width: 100%;
+  color: var(--muted);
+}
+
+/* Nutrients screen */
+.seg {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.ntable td.over {
+  color: var(--danger);
+  font-weight: 600;
+}
+.ntable td.good {
+  color: var(--ok);
+}
