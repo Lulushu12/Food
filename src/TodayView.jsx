@@ -229,11 +229,16 @@ function MicroLine({ totals, targets }) {
 function EditEntryModal({ entry, onClose, onSave, onDelete }) {
   const pw = entry.pieceWeight || (entry.pieces > 0 ? entry.grams / entry.pieces : 0);
   const isPiece = entry.pieces > 0 && pw > 0;
+  // Quick entries store values per "100 g" and use grams as a multiplier:
+  // a recipe logged as 2 servings has grams 200 and per-serving values. The
+  // editor shows and edits the entry's totals, so convert on the way in and out.
+  const qf = entry.quick && entry.grams > 0 ? entry.grams / 100 : 1;
+  const tot = (v) => Math.round((Number(v) || 0) * qf * 10) / 10;
   const [grams, setGrams] = useState(entry.grams);
-  const [kcal, setKcal] = useState(entry.kcal100);
-  const [protein, setProtein] = useState(entry.protein100);
-  const [carbs, setCarbs] = useState(entry.carbs100);
-  const [fat, setFat] = useState(entry.fat100);
+  const [kcal, setKcal] = useState(() => tot(entry.kcal100));
+  const [protein, setProtein] = useState(() => tot(entry.protein100));
+  const [carbs, setCarbs] = useState(() => tot(entry.carbs100));
+  const [fat, setFat] = useState(() => tot(entry.fat100));
   const [eatenAt, setEatenAt] = useState(entry.eatenAt || "");
   const pieceFood = { pieceWeight: pw };
   const pieces = isPiece ? piecesForGrams(pieceFood, grams) : null;
@@ -244,7 +249,10 @@ function EditEntryModal({ entry, onClose, onSave, onDelete }) {
 
   const save = () => {
     const time = /^\d{2}:\d{2}$/.test(eatenAt) ? { eatenAt } : {};
-    if (entry.quick) onSave({ kcal100: kcal, protein100: protein, carbs100: carbs, fat100: fat, ...time });
+    if (entry.quick) {
+      const per = (v) => (Number(v) || 0) / qf;
+      onSave({ kcal100: per(kcal), protein100: per(protein), carbs100: per(carbs), fat100: per(fat), ...time });
+    }
     else onSave(isPiece ? { grams, pieces, pieceWeight: pw, ...time } : { grams, ...time });
   };
 
@@ -252,6 +260,7 @@ function EditEntryModal({ entry, onClose, onSave, onDelete }) {
     <Modal onClose={onClose} title={entry.name}>
       {entry.quick ? (
         <>
+          {qf !== 1 && <p className="hint small">Totals for {fmtNum(qf)} servings.</p>}
           <div className="setrow">
             <span className="setlabel">Calories (kcal)</span>
             <NumInput value={kcal} onChange={setKcal} min={0} max={9000} step={10} label="Calories" />

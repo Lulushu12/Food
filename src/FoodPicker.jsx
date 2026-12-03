@@ -10,7 +10,9 @@ import { quickItem } from "./templates.js";
 import FoodEditor from "./FoodEditor.jsx";
 import BarcodeScanner from "./BarcodeScanner.jsx";
 
-const DEBOUNCE_MS = 400;
+// Each online search can fetch up to 8 products, and Open Food Facts limits
+// product reads per IP, so wait for a real pause in typing before searching.
+const DEBOUNCE_MS = 700;
 
 function microFields(food) {
   const out = {};
@@ -133,7 +135,14 @@ export default function FoodPicker({
     return () => clearTimeout(timerRef.current);
   }, [query, runRemote]);
 
-  useEffect(() => () => reqRef.current?.abort(), []);
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+      reqRef.current?.abort();
+    };
+  }, []);
 
   const byCode = useMemo(() => {
     const m = new Map();
@@ -176,13 +185,22 @@ export default function FoodPicker({
   // A result whose nutrition wasn't fetched with the search: fetch it now.
   const [loadingCode, setLoadingCode] = useState("");
   const [loadError, setLoadError] = useState({ code: "", error: "" });
+  // The lookup can finish after the user has gone back or searched for
+  // something else; only act on it if the same list is still on screen.
+  const stillHere = useRef({ view, q: "" });
+  stillHere.current = { view, q: remote.q };
+  useEffect(() => {
+    setLoadError({ code: "", error: "" });
+  }, [remote.q]);
   const pickUnloaded = async (stub) => {
     const existing = byCode.get(stub.code);
     if (existing) return openLog(existing.id);
+    const at = stillHere.current;
     setLoadingCode(stub.code);
     setLoadError({ code: "", error: "" });
     const r = await lookupBarcode(stub.code, { country });
     setLoadingCode("");
+    if (stillHere.current.view !== at.view || stillHere.current.q !== at.q || !mounted.current) return;
     if (r.ok) return openLog(onCacheFood(r.item));
     if (r.stub) return fillIn(r.stub);
     setLoadError({ code: stub.code, error: r.error });
