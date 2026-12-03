@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { NumInput } from "@shared/ui.jsx";
 import { fmtDateHeader, addDays } from "./dateUtils.js";
-import { dayTotals, entryMacros, macrosForGrams, entryLabel, piecesForGrams } from "./food.js";
-import { ProgressBar, Modal, fmtNum, DayNav, MacroRow } from "./ui.jsx";
+import { macroSplit, dayTotals, entryMacros, macrosForGrams, entryLabel, piecesForGrams } from "./food.js";
+import { ProgressBar, Modal, fmtNum, DayNav, MacroRow, MacroSplitBar } from "./ui.jsx";
 import { MEALS, MEAL_LABELS } from "./storage.js";
 import WaterCard from "./WaterCard.jsx";
 
@@ -94,6 +94,7 @@ export default function TodayView({
         <ProgressBar label="Protein" value={totals.protein} target={targets.protein} unit="g" />
         <ProgressBar label="Carbs" value={totals.carbs} target={targets.carbs} unit="g" />
         <ProgressBar label="Fat" value={totals.fat} target={targets.fat} unit="g" />
+        <MacroSplitBar split={macroSplit(totals)} />
         <MicroLine totals={totals} targets={microTargets} />
         {noTargets && (
           <p className="hint small">
@@ -130,13 +131,24 @@ export default function TodayView({
 
       {!archived && MEALS.map((meal) => {
         const entries = dayLogs[meal] || [];
-        const mealKcal = entries.reduce((a, e) => a + entryMacros(e).kcal, 0);
+        const mt = entries.reduce(
+          (a, e) => {
+            const m = entryMacros(e);
+            return { kcal: a.kcal + m.kcal, protein: a.protein + m.protein, carbs: a.carbs + m.carbs, fat: a.fat + m.fat };
+          },
+          { kcal: 0, protein: 0, carbs: 0, fat: 0 }
+        );
         return (
           <section key={meal} className={`mealblock meal-${meal}`} aria-label={MEAL_LABELS[meal]}>
             <div className="mealhead">
               <h2>
                 {MEAL_LABELS[meal]}
-                {entries.length > 0 && <span className="mealkcal"> · {Math.round(mealKcal)} kcal</span>}
+                {entries.length > 0 && <span className="mealkcal"> · {Math.round(mt.kcal)} kcal</span>}
+                {entries.length > 0 && (
+                  <span className="mealmacros">
+                    P {fmtNum(mt.protein)}g · C {fmtNum(mt.carbs)}g · F {fmtNum(mt.fat)}g
+                  </span>
+                )}
               </h2>
               <button
                 type="button"
