@@ -22,6 +22,9 @@ export function defaults() {
     templates: {},
     recipes: {},
     recipeMeta: {},
+    // id -> deletion time, so restoring an older backup doesn't bring a
+    // deleted food or template back. Recipes carry their own deleted flag.
+    tombstones: { foods: {}, templates: {} },
     restaurantSeeded: false,
     tdee: null,
     settings: {
@@ -214,7 +217,15 @@ export function normalize(store) {
     goal: GOALS.some((g) => g.id === s.goal) ? s.goal : "maintain",
   };
 
-  return { ...store, foods: deduped, logs, templates, recipes, recipeMeta, weights, water, settings };
+  const tombstones = { foods: cleanStamps(store.tombstones?.foods), templates: cleanStamps(store.tombstones?.templates) };
+
+  return { ...store, foods: deduped, logs, templates, recipes, recipeMeta, weights, water, settings, tombstones };
+}
+
+function cleanStamps(o) {
+  const out = {};
+  for (const [id, t] of Object.entries(isObj(o) ? o : {})) if (Number.isFinite(Number(t)) && Number(t) > 0) out[id] = Number(t);
+  return out;
 }
 
 const ARCHIVE_FIELDS = ["kcal", "protein", "carbs", "fat", "fiber", "sugars", "satFat", "salt", "water", "entries"];
@@ -314,12 +325,22 @@ const base = createStore({ key: STORAGE_KEY, version: STORE_VERSION, defaults, m
 
 export const storeDef = { key: base.key, save: base.save, load: () => compactStore(withSeed(base.load())) };
 
-function mergeById(local, imported) {
+function mergeById(local, imported, deletedAt = {}) {
   const out = { ...(local || {}) };
   for (const [id, rec] of Object.entries(isObj(imported) ? imported : {})) {
     if (!isObj(rec)) continue;
+    // Deleted after this copy was last changed: stay deleted.
+    if (deletedAt[id] && num(rec.updatedAt) <= deletedAt[id]) continue;
     if (!out[id] || num(rec.updatedAt) > num(out[id].updatedAt)) out[id] = rec;
   }
+  // A deletion made on the other device removes older local copies too.
+  for (const [id, t] of Object.entries(deletedAt)) if (out[id] && num(out[id].updatedAt) <= t) delete out[id];
+  return out;
+}
+
+function mergeStamps(a, b) {
+  const out = { ...cleanStamps(a) };
+  for (const [id, t] of Object.entries(cleanStamps(b))) out[id] = Math.max(out[id] || 0, t);
   return out;
 }
 
@@ -333,10 +354,15 @@ export function dayStamp(day) {
 export function mergeImport(store, imported) {
   if (!isObj(imported)) return store;
   const next = { ...store };
-  next.foods = mergeById(store.foods, imported.foods);
+  const tombstones = {
+    foods: mergeStamps(store.tombstones?.foods, imported.tombstones?.foods),
+    templates: mergeStamps(store.tombstones?.templates, imported.tombstones?.templates),
+  };
+  next.tombstones = tombstones;
+  next.foods = mergeById(store.foods, imported.foods, tombstones.foods);
   next.weights = mergeById(store.weights, imported.weights);
   next.water = mergeById(store.water, imported.water);
-  next.templates = mergeById(store.templates, imported.templates);
+  next.templates = mergeById(store.templates, imported.templates, tombstones.templates);
   next.recipes = mergeById(store.recipes, imported.recipes);
   next.recipeMeta = mergeById(store.recipeMeta, imported.recipeMeta);
   const logs = { ...store.logs };

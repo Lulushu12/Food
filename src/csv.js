@@ -1,11 +1,14 @@
 import { canDownload, copyToClipboard, downloadJson } from "@shared/backup.js";
 import { ARCHIVE_KEY, MEALS, isDateKey } from "./storage.js";
-import { entryMacros } from "./food.js";
+import { entryMacros, servingsOf } from "./food.js";
 import { weightSummary } from "./weight.js";
 
 function cell(v) {
   if (v == null || (typeof v === "number" && !Number.isFinite(v))) return "";
-  const s = typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v);
+  let s = typeof v === "number" ? String(Math.round(v * 100) / 100) : String(v);
+  // Food names come from Open Food Facts, which anyone can edit. Text starting
+  // like a formula would run in Excel or Sheets, so make it plain text.
+  if (typeof v !== "number" && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
@@ -16,12 +19,12 @@ export function toCsv(header, rows) {
 const byDate = (obj) => Object.keys(obj || {}).filter(isDateKey).sort();
 
 export function foodLogCsv(store) {
-  const header = ["date", "time", "meal", "name", "grams", "pieces", "kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sugars_g", "sat_fat_g", "salt_g", "kind"];
+  const header = ["date", "time", "meal", "name", "grams", "pieces", "servings", "kcal", "protein_g", "carbs_g", "fat_g", "fiber_g", "sugars_g", "sat_fat_g", "salt_g", "kind"];
   const rows = [];
   const archive = store.logs?.[ARCHIVE_KEY] || {};
   for (const d of byDate(archive)) {
     const a = archive[d];
-    rows.push([d, "", "", "Day total", "", "", a.kcal, a.protein, a.carbs, a.fat, a.fiber, a.sugars, a.satFat, a.salt, "archived"]);
+    rows.push([d, "", "", "Day total", "", "", "", a.kcal, a.protein, a.carbs, a.fat, a.fiber, a.sugars, a.satFat, a.salt, "archived"]);
   }
   for (const d of byDate(store.logs)) {
     const day = store.logs[d];
@@ -37,6 +40,7 @@ export function foodLogCsv(store) {
           e.name,
           e.quick ? null : e.grams,
           e.pieces || null,
+          servingsOf(e),
           m.kcal,
           m.protein,
           m.carbs,
@@ -45,7 +49,7 @@ export function foodLogCsv(store) {
           micro("sugars100"),
           micro("satFat100"),
           micro("salt100"),
-          e.quick ? "quick" : "entry",
+          servingsOf(e) != null ? "recipe" : e.quick ? "quick" : "entry",
         ]);
       }
     }

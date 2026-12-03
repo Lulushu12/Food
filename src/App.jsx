@@ -32,6 +32,13 @@ export function mealForNow(d = new Date()) {
   return "snacks";
 }
 
+function tomb(s, kind, id, at) {
+  const list = { ...(s.tombstones?.[kind] || {}) };
+  if (at) list[id] = at;
+  else delete list[id];
+  return { foods: {}, templates: {}, ...s.tombstones, [kind]: list };
+}
+
 export function timeOfDay(d = new Date()) {
   return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 }
@@ -165,7 +172,9 @@ export default function App() {
     const now = Date.now();
     const entries = payloads.map((p) => {
       const { id: _drop, updatedAt: _u, ...rest } = p;
-      return { grams: 0, ...rest, eatenAt: rest.eatenAt || timeOfDay(), id: newId(), updatedAt: now };
+      // The clock time is only the eating time when logging for today.
+      const eatenAt = rest.eatenAt || (date === today ? timeOfDay() : undefined);
+      return { grams: 0, ...rest, eatenAt, id: newId(), updatedAt: now };
     });
     updateDay(date, (day) => ({ ...day, [meal]: [...(day[meal] || []), ...entries] }));
     setStore((s) => {
@@ -259,7 +268,8 @@ export default function App() {
       toast(`Nothing logged for ${MEAL_LABELS[fromMeal]} on that day.`);
       return;
     }
-    const entries = addEntries(toDate, toMeal, src);
+    // Copies are new meals: don't carry the original times over.
+    const entries = addEntries(toDate, toMeal, src.map(({ eatenAt: _t, ...e }) => e));
     toast(`Copied ${entries.length} ${entries.length === 1 ? "item" : "items"} to ${MEAL_LABELS[toMeal]}`, {
       action: { label: "Undo", onClick: () => removeEntries(toDate, entries.map((e) => e.id)) },
       duration: 5000,
@@ -300,10 +310,14 @@ export default function App() {
     setStore((s) => {
       const templates = { ...s.templates };
       delete templates[id];
-      return { ...s, templates };
+      return { ...s, templates, tombstones: tomb(s, "templates", id, Date.now()) };
     });
     toast.undo(`Deleted template "${tpl.name}"`, () =>
-      setStore((s) => ({ ...s, templates: { ...s.templates, [id]: { ...tpl, updatedAt: Date.now() } } }))
+      setStore((s) => ({
+        ...s,
+        templates: { ...s.templates, [id]: { ...tpl, updatedAt: Date.now() } },
+        tombstones: tomb(s, "templates", id, null),
+      }))
     );
   };
 
@@ -321,8 +335,13 @@ export default function App() {
     return id;
   };
 
+  // updatedAt so the change wins when backups are merged.
   const toggleFavorite = (id) =>
-    setStore((s) => (s.foods[id] ? { ...s, foods: { ...s.foods, [id]: { ...s.foods[id], favorite: !s.foods[id].favorite } } } : s));
+    setStore((s) =>
+      s.foods[id]
+        ? { ...s, foods: { ...s.foods, [id]: { ...s.foods[id], favorite: !s.foods[id].favorite, updatedAt: Date.now() } } }
+        : s
+    );
 
   const deleteFood = (id) => {
     const food = store.foods[id];
@@ -330,9 +349,15 @@ export default function App() {
     setStore((s) => {
       const foods = { ...s.foods };
       delete foods[id];
-      return { ...s, foods };
+      return { ...s, foods, tombstones: tomb(s, "foods", id, Date.now()) };
     });
-    toast.undo(`Deleted ${food.name}`, () => setStore((s) => ({ ...s, foods: { ...s.foods, [id]: food } })));
+    toast.undo(`Deleted ${food.name}`, () =>
+      setStore((s) => ({
+        ...s,
+        foods: { ...s.foods, [id]: { ...food, updatedAt: Date.now() } },
+        tombstones: tomb(s, "foods", id, null),
+      }))
+    );
   };
 
   const saveWeight = (date, kg) => {
