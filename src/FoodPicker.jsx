@@ -85,6 +85,7 @@ export default function FoodPicker({
   const [query, setQuery] = useState("");
   const [remote, setRemote] = useState({ status: "idle", items: [], q: "" });
   const [barcodeError, setBarcodeError] = useState("");
+  const [barcodeStub, setBarcodeStub] = useState(null);
   const [looking, setLooking] = useState(false);
   const reqRef = useRef(null);
   const timerRef = useRef(0);
@@ -101,7 +102,7 @@ export default function FoodPicker({
       const key = `${country}|${q.toLowerCase()}`;
       const hit = cacheRef.current.get(key);
       if (hit) {
-        setRemote({ status: "done", items: hit.items, widened: hit.widened, q });
+        setRemote({ status: "done", ...hit, q });
         return;
       }
       const ctrl = new AbortController();
@@ -113,8 +114,9 @@ export default function FoodPicker({
         setRemote({ status: "error", error: r.error, items: [], q });
         return;
       }
-      cacheRef.current.set(key, { items: r.items, widened: r.widened });
-      setRemote({ status: "done", items: r.items, widened: r.widened, q });
+      const result = { items: r.items, missing: r.missing || [], widened: r.widened };
+      cacheRef.current.set(key, result);
+      setRemote({ status: "done", ...result, q });
     },
     [country]
   );
@@ -163,9 +165,33 @@ export default function FoodPicker({
     openLog(existing ? existing.id : onCacheFood(item));
   };
 
+  // A product without nutrition data: open the editor prefilled with its name,
+  // brand and sizes, unless the user already completed it earlier.
+  const fillIn = (stub, how = nav) => {
+    const existing = stub.code && byCode.get(stub.code);
+    if (existing) how({ ...view, step: "log", foodId: existing.id, d: 2 });
+    else how({ ...view, step: "newfood", draft: stub, d: 2 });
+  };
+
+  // A result whose nutrition wasn't fetched with the search: fetch it now.
+  const [loadingCode, setLoadingCode] = useState("");
+  const [loadError, setLoadError] = useState({ code: "", error: "" });
+  const pickUnloaded = async (stub) => {
+    const existing = byCode.get(stub.code);
+    if (existing) return openLog(existing.id);
+    setLoadingCode(stub.code);
+    setLoadError({ code: "", error: "" });
+    const r = await lookupBarcode(stub.code, { country });
+    setLoadingCode("");
+    if (r.ok) return openLog(onCacheFood(r.item));
+    if (r.stub) return fillIn(r.stub);
+    setLoadError({ code: stub.code, error: r.error });
+  };
+
   const runBarcode = async (code) => {
     setLooking(true);
     setBarcodeError("");
+    setBarcodeStub(null);
     const existing = byCode.get(code.trim());
     if (existing) {
       setLooking(false);
@@ -176,19 +202,23 @@ export default function FoodPicker({
     setLooking(false);
     if (!r.ok) {
       setBarcodeError(r.error);
+      setBarcodeStub(r.stub || null);
       return;
     }
     replace({ ...view, step: "log", foodId: onCacheFood(r.item), d: 2 });
   };
 
   if (step === "newfood") {
+    // view.draft: an Open Food Facts product without nutrition data.
+    const { noNutrition, ...base } = view.draft || {};
     return (
       <FoodEditor
+        food={view.draft}
         onCancel={back}
         onSave={(draft) => {
           const id = newId();
-          onSaveFood({ ...draft, id, source: "custom" });
-          replace({ ...view, step: "log", foodId: id, d: 2 });
+          onSaveFood({ ...base, ...draft, id, source: view.draft ? "off" : "custom" });
+          replace({ ...view, step: "log", foodId: id, draft: undefined, d: 2 });
         }}
       />
     );
@@ -217,6 +247,11 @@ export default function FoodPicker({
         <BarcodeScanner onCode={runBarcode} busy={looking} />
         {looking && <p className="hint small">Looking up product…</p>}
         {barcodeError && <p className="warn">{barcodeError}</p>}
+        {barcodeStub && (
+          <button type="button" className="bigbtn" onClick={() => fillIn(barcodeStub, replace)}>
+            Enter nutrition from the label
+          </button>
+        )}
       </div>
     );
   }
@@ -311,7 +346,9 @@ export default function FoodPicker({
           </div>
           {remote.status === "loading" && <p className="hint small">Searching…</p>}
           {remote.status === "error" && <p className="warn">{remote.error}</p>}
-          {remote.status === "done" && remote.items.length === 0 && <p className="hint small">No online results.</p>}
+          {remote.status === "done" && remote.items.length === 0 && !remote.missing?.length && (
+            <p className="hint small">No online results.</p>
+          )}
           {remote.status === "done" && remote.widened && (
             <p className="hint small">No results for your country, showing worldwide.</p>
           )}
@@ -323,6 +360,43 @@ export default function FoodPicker({
               onPick={() => pickRemote(item)}
             />
           ))}
+          {remote.status === "done" && remote.missing?.length > 0 && (
+            <>
+              <div className="flabel">More matches</div>
+              {remote.missing.map((item, i) => {
+                const saved = item.code && byCode.get(item.code);
+                const sub = saved
+                  ? macroLine(saved)
+                  : loadingCode === item.code
+                    ? "Loading nutrition…"
+                    : item.unloaded
+                      ? "Tap to load nutrition"
+                      : "No nutrition data on Open Food Facts. Tap to enter it from the label.";
+                return (
+                  <div className="card foodrow" key={item.code || `${item.name}-${i}`}>
+                    <button
+                      type="button"
+                      className="foodrow-main"
+                      disabled={!!loadingCode}
+                      onClick={() => (item.unloaded ? pickUnloaded(item) : fillIn(item))}
+                    >
+                      <span className="foodrow-name">{item.name}</span>
+                      <span className="foodrow-sub">
+                        {item.brand ? `${item.brand} · ` : ""}
+                        {sub}
+                      </span>
+                      {(saved || item.noNutrition) && (
+                        <span className="foodrow-tags">
+                          {saved ? <span className="tag tag-ok">Saved</span> : <span className="tag tag-warn">Needs values</span>}
+                        </span>
+                      )}
+                    </button>
+                    {loadError.code === item.code && <p className="warn">{loadError.error}</p>}
+                  </div>
+                );
+              })}
+            </>
+          )}
         </>
       )}
     </div>

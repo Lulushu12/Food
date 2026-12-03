@@ -21,7 +21,9 @@ export default function FoodEditor({ food, onSave, onCancel, onDelete }) {
     return out;
   });
 
-  const canSave = name.trim().length > 0;
+  // An Open Food Facts product without nutrition data, being filled in.
+  const filling = !!food?.noNutrition;
+  const canSave = name.trim().length > 0 && (!filling || Number(kcal100) > 0);
   const macrosChanged =
     food &&
     (food.protein100 !== protein100 || food.carbs100 !== carbs100 || food.fat100 !== fat100);
@@ -46,7 +48,7 @@ export default function FoodEditor({ food, onSave, onCancel, onDelete }) {
 
   return (
     <div className="page">
-      <TopBar title={food ? "Edit food" : "New food"} sub="Macros are per 100 g" onBack={onCancel} />
+      <TopBar title={food && !filling ? "Edit food" : "New food"} sub="Macros are per 100 g" onBack={onCancel} />
 
       <div className="field">
         <label className="flabel" htmlFor="fe-name">
@@ -74,6 +76,9 @@ export default function FoodEditor({ food, onSave, onCancel, onDelete }) {
           maxLength={120}
         />
       </div>
+      {filling && (
+        <p className="warn">Open Food Facts has no nutrition data for this product. Enter the values per 100 g from the label.</p>
+      )}
       {food?.macrosIncomplete && (
         <p className="warn">Open Food Facts was missing some macros for this product. Check them against the label.</p>
       )}

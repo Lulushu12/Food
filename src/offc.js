@@ -1,4 +1,10 @@
 const HOST = "https://world.openfoodfacts.org";
+// Text search. The legacy /cgi/search.pl endpoint on HOST returned 503 on most
+// tries in December 2026, and its 503s carry no CORS header, so browsers saw a
+// network error. This service answers reliably, but its index lacks nutriments
+// for many products, so those are filled in from HOST by barcode afterwards.
+const SEARCH_HOST = "https://search.openfoodfacts.org";
+const PAGE_SIZE = 24;
 
 const FIELDS = [
   "code",
@@ -14,15 +20,16 @@ const FIELDS = [
   "nova_group",
 ].join(",");
 
+// tag: the Open Food Facts country used to filter text search.
 export const COUNTRIES = [
-  { id: "ro", label: "Romania", lc: "ro" },
+  { id: "ro", label: "Romania", lc: "ro", tag: "en:romania" },
   { id: "", label: "Worldwide", lc: "en" },
-  { id: "de", label: "Germany", lc: "de" },
-  { id: "fr", label: "France", lc: "fr" },
-  { id: "it", label: "Italy", lc: "it" },
-  { id: "es", label: "Spain", lc: "es" },
-  { id: "uk", label: "United Kingdom", lc: "en" },
-  { id: "us", label: "United States", lc: "en" },
+  { id: "de", label: "Germany", lc: "de", tag: "en:germany" },
+  { id: "fr", label: "France", lc: "fr", tag: "en:france" },
+  { id: "it", label: "Italy", lc: "it", tag: "en:italy" },
+  { id: "es", label: "Spain", lc: "es", tag: "en:spain" },
+  { id: "uk", label: "United Kingdom", lc: "en", tag: "en:united-kingdom" },
+  { id: "us", label: "United States", lc: "en", tag: "en:united-states" },
 ];
 
 function localeParams(country) {
@@ -66,23 +73,19 @@ function gramsOf(v) {
   return Number.isFinite(n) && n > 0 && n < 10000 ? Math.round(n * 10) / 10 : undefined;
 }
 
-export function productToFood(p) {
-  if (!p) return null;
-  const m = per100(p.nutriments);
-  if (m.kcal100 == null) return null;
-  const incomplete = m.protein100 == null || m.carbs100 == null || m.fat100 == null;
+// The product API gives brands as "A, B"; the search service gives ["xx:A", "b"].
+function firstBrand(brands) {
+  const first = Array.isArray(brands) ? brands[0] : String(brands || "").split(",")[0];
+  return String(first || "").replace(/^[a-z]{2}:/, "").trim();
+}
+
+function baseFields(p) {
   const food = {
-    name: (p.product_name || p.generic_name || "Unknown product").trim(),
-    brand: (p.brands || "").split(",")[0].trim(),
-    kcal100: m.kcal100,
-    protein100: m.protein100 ?? 0,
-    carbs100: m.carbs100 ?? 0,
-    fat100: m.fat100 ?? 0,
+    name: String(p.product_name || p.generic_name || "Unknown product").trim(),
+    brand: firstBrand(p.brands),
     source: "off",
     code: p.code || p._code || undefined,
   };
-  if (incomplete) food.macrosIncomplete = true;
-  for (const k of ["fiber100", "sugars100", "satFat100", "salt100"]) if (m[k] != null) food[k] = m[k];
   const serving = gramsOf(p.serving_quantity);
   if (serving) {
     food.servingGrams = serving;
@@ -90,6 +93,30 @@ export function productToFood(p) {
   }
   const pkg = gramsOf(p.product_quantity);
   if (pkg) food.packageGrams = pkg;
+  return food;
+}
+
+// A product Open Food Facts has no calorie data for: name, brand and sizes
+// only, for the user to fill in from the label.
+export function productToStub(p, { unloaded = false } = {}) {
+  if (!p) return null;
+  return { ...baseFields(p), ...(unloaded ? { unloaded: true } : { noNutrition: true }) };
+}
+
+export function productToFood(p) {
+  if (!p) return null;
+  const m = per100(p.nutriments);
+  if (m.kcal100 == null) return null;
+  const incomplete = m.protein100 == null || m.carbs100 == null || m.fat100 == null;
+  const food = {
+    ...baseFields(p),
+    kcal100: m.kcal100,
+    protein100: m.protein100 ?? 0,
+    carbs100: m.carbs100 ?? 0,
+    fat100: m.fat100 ?? 0,
+  };
+  if (incomplete) food.macrosIncomplete = true;
+  for (const k of ["fiber100", "sugars100", "satFat100", "salt100"]) if (m[k] != null) food[k] = m[k];
   if (p.nutriscore_grade && /^[a-e]$/i.test(p.nutriscore_grade)) food.nutriscore = p.nutriscore_grade.toLowerCase();
   if (p.nova_group) food.nova = Number(p.nova_group) || undefined;
   return food;
@@ -109,32 +136,155 @@ function dedupeByCode(items) {
   });
 }
 
-async function searchOnce(q, country, signal) {
-  const url = `${HOST}/cgi/search.pl?search_terms=${encodeURIComponent(
-    q
-  )}&search_simple=1&action=process&json=1&page_size=24&fields=${FIELDS}${localeParams(country)}`;
-  const res = await fetchWithTimeout(url, signal);
-  if (!res.ok) throw new Error(`Search failed (${res.status}).`);
-  const data = await res.json();
-  const products = Array.isArray(data.products) ? data.products : [];
-  return dedupeByCode(products.map(productToFood).filter(Boolean));
+// Errors carry a kind so the message can say what actually went wrong.
+class OffError extends Error {
+  constructor(kind, status) {
+    super(kind);
+    this.kind = kind; // "network" | "timeout" | "http"
+    this.status = status;
+  }
 }
 
+const SERVER_DOWN =
+  "Open Food Facts isn't responding right now. Try again in a minute. Your saved foods still work, and barcode lookup may too.";
+
+function errorMessage(e) {
+  if (offline()) return "You're offline. Online search needs a network connection.";
+  if (e?.kind === "timeout") return "Open Food Facts took too long to answer. Try again in a minute.";
+  if (e?.kind === "http" && e.status && e.status < 500) return `Open Food Facts rejected the search (${e.status}).`;
+  // A 5xx from Open Food Facts usually has no CORS header, so the browser
+  // reports it as a network error; we can't tell it apart from a bad connection.
+  return SERVER_DOWN;
+}
+
+async function getJson(url, signal) {
+  let res;
+  try {
+    res = await fetchWithTimeout(url, signal);
+  } catch (e) {
+    if (signal?.aborted) throw e;
+    throw new OffError(e?.name === "AbortError" ? "timeout" : "network");
+  }
+  if (!res.ok) throw new OffError("http", res.status);
+  try {
+    return await res.json();
+  } catch {
+    throw new OffError("http", res.status);
+  }
+}
+
+// One retry for failures that might be transient: network, timeout, 5xx.
+async function getJsonRetry(url, signal) {
+  try {
+    return await getJson(url, signal);
+  } catch (e) {
+    if (signal?.aborted || (e?.kind === "http" && e.status < 500)) throw e;
+    await new Promise((r) => setTimeout(r, 600));
+    if (signal?.aborted) throw e;
+    return getJson(url, signal);
+  }
+}
+
+// Lucene syntax characters in the user's text would change the query or make
+// it invalid ("Search failed (400)"); search for the plain words instead.
+function plainWords(q) {
+  return q.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function searchUrl(q, country) {
+  const c = COUNTRIES.find((x) => x.id === country);
+  const filter = c?.tag ? ` countries:"${c.tag}"` : "";
+  const langs = [...new Set([c?.lc || "en", "en"])].join(",");
+  const params = new URLSearchParams({
+    q: plainWords(q) + filter,
+    page_size: String(PAGE_SIZE),
+    langs,
+    fields: FIELDS,
+  });
+  return `${SEARCH_HOST}/search?${params}`;
+}
+
+// Full product data for hits the search index has no nutriments for, one
+// product request per barcode. The bulk /api/v2/search?code=... endpoint would
+// be one request, but it returned 503 on 9 of 12 tries in December 2026, while
+// single-product requests succeeded every time. Open Food Facts rate-limits
+// product reads per IP (429), so only the top HYDRATE_MAX hits are fetched
+// up front; the rest load when tapped. Products are cached for the session.
+const HYDRATE_MAX = 8;
+const HYDRATE_PARALLEL = 4;
+const productCache = new Map();
+
+async function fetchProduct(code, signal) {
+  if (productCache.has(code)) return productCache.get(code);
+  const data = await getJson(`${HOST}/api/v2/product/${encodeURIComponent(code)}.json?fields=${FIELDS}`, signal);
+  const p = data?.status === 0 || !data?.product ? null : { ...data.product, code };
+  productCache.set(code, p);
+  return p;
+}
+
+// Returns { full: Map(code -> product, or null when not found) }. Failed
+// requests are left out, so those hits load on tap instead.
+async function hydrate(codes, signal) {
+  const full = new Map();
+  const queue = codes.slice(0, HYDRATE_MAX);
+  const worker = async () => {
+    while (queue.length) {
+      const code = queue.shift();
+      try {
+        full.set(code, await fetchProduct(code, signal));
+      } catch (e) {
+        if (signal?.aborted) throw e;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: HYDRATE_PARALLEL }, worker));
+  return { full };
+}
+
+async function searchOnce(q, country, signal) {
+  const data = await getJsonRetry(searchUrl(q, country), signal);
+  const hits = Array.isArray(data.hits) ? data.hits : [];
+  const lacking = hits.filter((h) => h.code && per100(h.nutriments).kcal100 == null).map((h) => String(h.code));
+  const { full } = await hydrate(lacking, signal);
+  const items = [];
+  const missing = [];
+  for (const h of hits) {
+    const code = h.code ? String(h.code) : "";
+    // The product API omits fields it has no value for; keep the hit's then.
+    const p = full.get(code) ? { ...h, ...full.get(code) } : h;
+    const food = productToFood(p);
+    if (food) items.push(food);
+    // No nutrition confirmed by the product API: the user can enter it.
+    else if (code && full.has(code)) missing.push(productToStub(p));
+    // Not fetched (past HYDRATE_MAX, or the request failed): load on tap.
+    else if (code) missing.push(productToStub(p, { unloaded: true }));
+  }
+  // Unloaded hits probably have nutrition, so list them before confirmed-empty ones.
+  missing.sort((a, b) => (b.unloaded ? 1 : 0) - (a.unloaded ? 1 : 0));
+  return { items: dedupeByCode(items), missing: dedupeByCode(missing) };
+}
+
+// Returns { ok, items, missing, widened }. items have nutrition. missing are
+// stubs: noNutrition (Open Food Facts has none, the user can enter it) or
+// unloaded (not fetched yet; resolve with lookupBarcode on tap).
 export async function searchFoods(query, { country = "ro", signal } = {}) {
   if (offline()) return { ok: false, error: "You're offline. Online search needs a network connection." };
   const q = query.trim();
-  if (!q) return { ok: true, items: [] };
+  if (!plainWords(q)) return { ok: true, items: [], missing: [] };
   try {
-    let items = await searchOnce(q, country, signal);
+    let r = await searchOnce(q, country, signal);
     let widened = false;
-    if (items.length === 0 && country) {
-      items = await searchOnce(q, "", signal);
-      widened = items.length > 0;
+    if (r.items.length === 0 && country) {
+      const world = await searchOnce(q, "", signal);
+      if (world.items.length > 0) {
+        r = world;
+        widened = true;
+      }
     }
-    return { ok: true, items, widened };
+    return { ok: true, ...r, widened };
   } catch (e) {
-    if (e?.name === "AbortError" && signal?.aborted) return { ok: false, aborted: true };
-    return { ok: false, error: e?.message?.startsWith("Search failed") ? e.message : "Could not reach Open Food Facts. Check your connection." };
+    if (signal?.aborted) return { ok: false, aborted: true };
+    return { ok: false, error: errorMessage(e) };
   }
 }
 
@@ -142,6 +292,11 @@ export async function lookupBarcode(code, { country = "ro" } = {}) {
   if (offline()) return { ok: false, error: "You're offline. Barcode lookup needs a network connection." };
   const c = code.trim();
   if (!c) return { ok: false, error: "Enter a barcode number." };
+  const cached = productCache.get(c);
+  if (cached) {
+    const food = productToFood(cached);
+    if (food) return { ok: true, item: food };
+  }
   const url = `${HOST}/api/v2/product/${encodeURIComponent(c)}.json?fields=${FIELDS}${localeParams(country)}`;
   try {
     const res = await fetchWithTimeout(url);
@@ -149,11 +304,13 @@ export async function lookupBarcode(code, { country = "ro" } = {}) {
     if (!res.ok) return { ok: false, error: `Lookup failed (${res.status}).` };
     const data = await res.json();
     if (!data.product || data.status === 0) return { ok: false, error: "No product found for that barcode." };
-    const food = productToFood({ ...data.product, code: data.product.code || c });
-    if (!food) return { ok: false, error: "Product found, but it has no calorie data." };
+    const product = { ...data.product, code: data.product.code || c };
+    const food = productToFood(product);
+    if (!food) return { ok: false, error: "Product found, but Open Food Facts has no calorie data for it.", stub: productToStub(product) };
     return { ok: true, item: food };
   } catch {
-    return { ok: false, error: "Could not reach Open Food Facts. Check your connection." };
+    if (offline()) return { ok: false, error: "You're offline. Barcode lookup needs a network connection." };
+    return { ok: false, error: "Open Food Facts isn't responding right now. Try again in a minute." };
   }
 }
 
