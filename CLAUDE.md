@@ -36,9 +36,10 @@ user's own), weight, CSV export and backups. Web at `/Food/`, APK on the
   `FoodPicker.jsx` without measuring.
 - **Barcode lookup** uses the same product endpoint.
 - **Errors:** every request has a 10 s timeout. Network errors and 5xx get one
-  retry; timeouts and 4xx don't. Offline says so; any other failure says Open
-  Food Facts isn't responding, since a 5xx without CORS looks like a network
-  error and the browser can't tell them apart.
+  retry; timeouts and 4xx don't. Offline says so; a timeout says Open Food
+  Facts is taking too long; any other failure says it's "having a moment",
+  since a 5xx without CORS looks like a network error and the browser can't
+  tell them apart.
 
 To call these hosts from a cloud session, the session must run in the
 "Life Architecture suite" environment, which allows `world.openfoodfacts.org`
