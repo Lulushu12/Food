@@ -146,11 +146,11 @@ class OffError extends Error {
 }
 
 const SERVER_DOWN =
-  "Open Food Facts isn't responding right now. Try again in a minute. Your saved foods still work, and barcode lookup may too.";
+  "Open Food Facts is having a moment. Try again in a minute; your saved foods still work, and barcode lookup may too.";
 
 function errorMessage(e) {
   if (offline()) return "You're offline. Online search needs a network connection.";
-  if (e?.kind === "timeout") return "Open Food Facts took too long to answer. Try again in a minute.";
+  if (e?.kind === "timeout") return "Open Food Facts is taking too long. Try again in a minute.";
   if (e?.kind === "http" && e.status && e.status < 500) return `Open Food Facts rejected the search (${e.status}).`;
   // A 5xx from Open Food Facts usually has no CORS header, so the browser
   // reports it as a network error; we can't tell it apart from a bad connection.
@@ -314,7 +314,7 @@ export async function lookupBarcode(code, { country = "ro" } = {}) {
     return { ok: true, item: food };
   } catch {
     if (offline()) return { ok: false, error: "You're offline. Barcode lookup needs a network connection." };
-    return { ok: false, error: "Open Food Facts isn't responding right now. Try again in a minute." };
+    return { ok: false, error: "Open Food Facts is having a moment. Try again in a minute." };
   }
 }
 

@@ -1,7 +1,7 @@
 import { addDays, daysBetween } from "./dateUtils.js";
 import { dayTotals, entryCount } from "./food.js";
 import { emaSeries, sortedWeights, trendAt } from "./weight.js";
-import { splitTargets } from "./targets.js";
+import { bodyWeightProtein, targetsFor } from "./targets.js";
 
 export const KCAL_PER_KG = 7700;
 export const WINDOW_DAYS = 21;
@@ -72,24 +72,25 @@ export function estimateExpenditure({ logs, weights, today }) {
 export function confidenceNote(est) {
   if (!est || est.confidence === "none") {
     const need = [];
-    if (!est || est.days < MIN_DAYS) need.push(`${MIN_DAYS - (est?.days || 0)} more days with ${MIN_ENTRIES}+ entries`);
-    if (!est || est.readings < MIN_WEIGHTS) need.push(`${MIN_WEIGHTS - (est?.readings || 0)} more weigh-ins`);
+    const days = MIN_DAYS - (est?.days || 0);
+    const weighs = MIN_WEIGHTS - (est?.readings || 0);
+    if (!est || est.days < MIN_DAYS) need.push(`${days} more ${days === 1 ? "day" : "days"} with a few meals logged`);
+    if (!est || est.readings < MIN_WEIGHTS) need.push(`${weighs} more ${weighs === 1 ? "weigh-in" : "weigh-ins"}`);
     return need.length
-      ? `Not enough data yet: log ${need.join(" and ")} in the last ${WINDOW_DAYS} days.`
-      : `Not enough data yet: weigh-ins need to span at least a week.`;
+      ? `Still getting to know you: ${need.join(" and ")} in the next few weeks, and there'll be a number here.`
+      : `Still getting to know you: your weigh-ins need to cover at least a week.`;
   }
-  const label = { high: "High", medium: "Medium", low: "Low" }[est.confidence];
+  const label = { high: "Pretty sure", medium: "Fairly sure", low: "A first guess" }[est.confidence];
   const skipped = est.skipped
-    ? ` ${est.skipped} ${est.skipped === 1 ? "day looks" : "days look"} partly logged and ${est.skipped === 1 ? "is" : "are"} left out.`
+    ? ` ${est.skipped} ${est.skipped === 1 ? "day looks" : "days look"} partly logged, so ${est.skipped === 1 ? "it's" : "they're"} left out.`
     : "";
-  return `${label} confidence: ${est.days} of ${WINDOW_DAYS} days logged, ${est.readings} weigh-ins.${skipped}`;
+  return `${label}: based on ${est.days} of the last ${WINDOW_DAYS} days and ${est.readings} weigh-ins.${skipped}`;
 }
 
-export function proposeTargets(est, goalId) {
+// opts: { pct, rule } from settings (macroPct, proteinRule); see targetsFor.
+export function proposeTargets(est, goalId, { pct = null, rule = "bw" } = {}) {
   if (!est || est.kcal == null) return null;
   const g = goalById(goalId);
   const kcal = Math.max(1200, Math.round((est.kcal + (KCAL_PER_KG * g.rate) / 7) / 10) * 10);
-  const protein = est.trendKg ? Math.round((est.trendKg * g.proteinPerKg) / 5) * 5 : null;
-  // Fat 30% of calories, carbs the rest (protein 25% when there's no weight).
-  return splitTargets(kcal, protein);
+  return targetsFor(kcal, { pct, rule, bwProtein: bodyWeightProtein(est.trendKg, g.proteinPerKg) });
 }

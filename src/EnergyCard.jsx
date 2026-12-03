@@ -6,29 +6,38 @@ function whenLabel(date, today) {
   return l === "Today" || l === "Yesterday" ? l.toLowerCase() : `on ${l}`;
 }
 
-export default function EnergyCard({ est, goal, targets, today, onGoal, onApply, stale }) {
-  const proposal = proposeTargets(est, goal);
+const kcalFmt = (v) => Math.round(v).toLocaleString("en-GB");
+
+function trendWords(w) {
+  if (w == null || Math.abs(w) < 0.05) return "your weight is holding steady";
+  const v = Math.abs(w).toFixed(1);
+  return w < 0 ? `you're losing about ${v} kg a week` : `you're gaining about ${v} kg a week`;
+}
+
+// split: { pct, rule } from settings, so suggestions follow the chosen
+// template and protein rule.
+export default function EnergyCard({ est, goal, targets, today, onGoal, onApply, stale, split }) {
+  const proposal = proposeTargets(est, goal, split);
   const same =
     proposal && ["kcal", "protein", "carbs", "fat"].every((k) => proposal[k] === targets[k]);
   return (
     <div className="card energy">
       <div className="energy-head">
         {est?.kcal != null ? (
-          <span className="energy-val">Estimated expenditure: {est.kcal} kcal</span>
+          <span className="energy-val">You burn about {kcalFmt(est.kcal)} kcal a day</span>
         ) : (
-          <span className="energy-val muted">Estimated expenditure: not enough data</span>
+          <span className="energy-val muted">Your daily burn: not known yet</span>
         )}
       </div>
       <p className={"hint small conf conf-" + (est?.confidence || "none")}>{confidenceNote(est)}</p>
       {est?.kcal != null && (
         <p className="hint small">
-          Avg intake {Math.round(est.intake)} kcal, trend {est.weeklyChange > 0 ? "+" : ""}
-          {est.weeklyChange.toFixed(2)} kg/wk.
+          You've been eating about {kcalFmt(est.intake)} kcal a day, and {trendWords(est.weeklyChange)}.
         </p>
       )}
       {stale && est?.at && (
         <p className="hint small">
-          Calculated {whenLabel(est.at, today)}. Open This week on Today to refresh.
+          Worked out {whenLabel(est.at, today)}. Open This week on Today to update it.
         </p>
       )}
       <div className="flabel">Goal</div>
@@ -49,17 +58,17 @@ export default function EnergyCard({ est, goal, targets, today, onGoal, onApply,
       {proposal ? (
         <div className="energy-proposal">
           <span>
-            Proposed: <strong>{proposal.kcal} kcal</strong>
+            Suggested: <strong>{kcalFmt(proposal.kcal)} kcal</strong>
             <span className="hint small energy-split">
               P {proposal.protein} g · C {proposal.carbs} g · F {proposal.fat} g
             </span>
           </span>
           <button type="button" className="bigbtn small" disabled={same} onClick={() => onApply(proposal)}>
-            {same ? "Applied" : "Apply"}
+            {same ? "In use" : "Use these"}
           </button>
         </div>
       ) : (
-        <p className="hint small">A proposal appears once the estimate is available.</p>
+        <p className="hint small">Suggested targets show up here once there's an estimate.</p>
       )}
     </div>
   );

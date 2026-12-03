@@ -976,9 +976,306 @@
   margin-bottom: 12px;
 }
 .ntable td.over {
-  color: var(--danger);
+  color: var(--amber);
   font-weight: 600;
 }
 .ntable td.good {
   color: var(--ok);
+}
+
+/* ---------------------------------------------------------------------------
+   Friendlier look: Nunito, softer cards and buttons, normal-case headings.
+   Colours come from the active theme (themes.js); the shared tokens.css is
+   only the fallback. */
+@font-face {
+  font-family: "Nunito Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("../node_modules/@fontsource-variable/nunito/files/nunito-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --font: "Nunito Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --amber: var(--gold);
+}
+body {
+  font-weight: 500;
+}
+h2 {
+  font-size: 18px;
+  font-weight: 800;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text);
+  margin: 22px 4px 10px;
+}
+.flabel {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.apptitle {
+  font-weight: 800;
+  letter-spacing: 0;
+}
+.card {
+  border: none;
+  box-shadow: var(--shadow, none);
+}
+.bigbtn {
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 16px;
+}
+.bigbtn.danger {
+  color: #fff;
+}
+.bigbtn.alt {
+  background: var(--surface2);
+  color: var(--text);
+}
+.chip {
+  border-color: transparent;
+  background: var(--surface2);
+  font-weight: 600;
+}
+.chip.sel {
+  font-weight: 800;
+}
+.input {
+  border-radius: 12px;
+}
+.overlay,
+.sheet-backdrop {
+  background: var(--scrim, rgba(4, 8, 16, 0.72));
+}
+.tabbar {
+  border-top: none;
+  box-shadow: var(--shadow, none);
+  border-radius: 22px 22px 0 0;
+}
+.tabicon {
+  height: 22px;
+}
+.tablabel {
+  font-size: 12px;
+  font-weight: 700;
+}
+/* Over a target is information, not an error: amber, not red. */
+.over-text,
+.remain-num.over-text .remain-unit {
+  color: var(--amber);
+}
+.pbar-fill.over {
+  background: var(--amber);
+}
+
+/* Today: greeting and ring */
+.daygreet {
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 4px 0 -6px;
+}
+.ringwrap {
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 2px;
+}
+.ring {
+  position: relative;
+  width: 188px;
+  height: 188px;
+}
+.ring svg {
+  display: block;
+}
+.ring-track {
+  stroke: var(--track, var(--surface2));
+}
+.ring-fill {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 0.4s ease;
+}
+.ring-fill.over {
+  stroke: var(--amber);
+}
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.ring-num {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ring-unit {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 4px;
+  max-width: 130px;
+}
+.ring-num.over-text + .ring-unit {
+  color: var(--amber);
+}
+.remain-eq {
+  text-align: center;
+}
+.mleft.reached .mleft-left {
+  color: var(--ok);
+}
+@keyframes reached-pulse {
+  0% { transform: scaleY(1); }
+  40% { transform: scaleY(1.8); }
+  100% { transform: scaleY(1); }
+}
+.mleft.reached .pbar-track {
+  animation: reached-pulse 0.6s ease-out 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mleft.reached .pbar-track,
+  .ring-fill {
+    animation: none;
+    transition: none;
+  }
+}
+.weekline {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--text);
+  width: 100%;
+  text-align: left;
+}
+.weekline svg {
+  color: var(--accent2);
+  flex: none;
+}
+
+/* Meals */
+.mealicon {
+  width: 36px;
+  height: 36px;
+  border-radius: 18px;
+  background: var(--surface2);
+  color: var(--accent2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.mealtitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mealhead h2 {
+  margin: 0;
+}
+.mealkcal {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Settings: themes and split templates */
+.themegrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.themeswatch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  font-weight: 700;
+  font-size: 14px;
+  min-height: 64px;
+  box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.25) inset;
+}
+.themeswatch.sel {
+  border-color: var(--accent);
+}
+.themeswatch-dots {
+  display: flex;
+  gap: 4px;
+}
+.themeswatch-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.3);
+}
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.preset {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface2);
+  border: 2px solid transparent;
+  color: var(--text);
+}
+.preset.sel {
+  border-color: var(--accent);
+}
+.preset-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.preset-name {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.preset-note {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.preset .msplit-track {
+  height: 6px;
+}
+.presets-result {
+  font-weight: 800;
+  margin: 6px 2px 4px;
 }

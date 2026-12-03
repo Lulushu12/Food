@@ -117,7 +117,7 @@ export default function WeightView({ date, today, onStepDate, onSetDate, weights
       <div className="card">
         {recent.length === 0 && (
           <p className="hint small" style={{ margin: "4px 2px" }}>
-            No entries yet.
+            No weigh-ins yet.
           </p>
         )}
         {recent.map((p) => (

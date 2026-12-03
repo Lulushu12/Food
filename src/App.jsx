@@ -9,7 +9,8 @@ import { storeDef, STORAGE_KEY, MEALS, MEAL_LABELS, emptyDayLogs, mergeImport, i
 import { addDays } from "./dateUtils.js";
 import { dayTotals, roundTotals } from "./food.js";
 import { TabBar } from "./ui.jsx";
-import { pctFromGrams } from "./targets.js";
+import { applyTheme, resolveTheme } from "./themes.js";
+import { weekLine } from "./summary.js";
 import TodayView from "./TodayView.jsx";
 import WeekView from "./WeekView.jsx";
 import NutrientsView from "./NutrientsView.jsx";
@@ -92,6 +93,21 @@ export default function App() {
   storeRef.current = store;
 
   const v = view && TABS.includes(view.tab) ? view : ROOT;
+
+  // Theme: follow the setting, and the phone's light/dark switch in "system" mode.
+  const appearance = store.settings.appearance;
+  useEffect(() => {
+    applyTheme(resolveTheme(appearance));
+    let mq = null;
+    try {
+      mq = window.matchMedia("(prefers-color-scheme: dark)");
+    } catch {
+      return undefined;
+    }
+    const onChange = () => applyTheme(resolveTheme(appearance, mq.matches));
+    mq.addEventListener?.("change", onChange);
+    return () => mq.removeEventListener?.("change", onChange);
+  }, [appearance?.mode, appearance?.light, appearance?.dark]);
 
   useEffect(() => {
     registerSw({
@@ -208,7 +224,7 @@ export default function App() {
     close(depth);
     flash(entry.id);
     const date = todayDate;
-    toast(`Added ${amount} ${entry.name} to ${MEAL_LABELS[meal]}`, {
+    toast(`${entry.name} is in. ${amount} added to ${MEAL_LABELS[meal].toLowerCase()}.`, {
       action: { label: "Undo", onClick: () => removeEntries(date, [entry.id]) },
       duration: 5000,
     });
@@ -219,7 +235,7 @@ export default function App() {
     const date = todayDate;
     if (depth) close(depth);
     if (entries[0]) flash(entries[0].id);
-    toast(`Added "${tpl.name}" to ${MEAL_LABELS[meal]}`, {
+    toast(`"${tpl.name}" is in, added to ${MEAL_LABELS[meal].toLowerCase()}.`, {
       action: { label: "Undo", onClick: () => removeEntries(date, entries.map((e) => e.id)) },
       duration: 5000,
     });
@@ -233,7 +249,7 @@ export default function App() {
     if (depth) close(depth);
     flash(entry.id);
     const label = servings === 1 ? "" : `${servings}× `;
-    toast(`Added ${label}${recipe.name} to ${MEAL_LABELS[meal]}`, {
+    toast(`${label}${recipe.name} is in, added to ${MEAL_LABELS[meal].toLowerCase()}.`, {
       action: { label: "Undo", onClick: () => removeEntries(date, [entry.id]) },
       duration: 5000,
     });
@@ -401,12 +417,12 @@ export default function App() {
 
   const applyTargets = (proposal) => {
     const prev = store.settings.targets;
-    const prevPct = store.settings.macroPct;
     const next = { kcal: proposal.kcal, protein: proposal.protein, carbs: proposal.carbs, fat: proposal.fat };
-    // In % mode, keep showing percentages: those of the new targets.
-    setSettings({ targets: next, ...(prevPct ? { macroPct: pctFromGrams(next.kcal, next) } : {}) });
-    toast(`Targets set: ${next.kcal} kcal, P ${next.protein} · C ${next.carbs} · F ${next.fat} g`, {
-      action: { label: "Undo", onClick: () => setSettings({ targets: prev, macroPct: prevPct }) },
+    // The proposal already follows the split template and protein rule, so
+    // the template stays as it is.
+    setSettings({ targets: next });
+    toast(`New targets: ${next.kcal} kcal, P ${next.protein} · C ${next.carbs} · F ${next.fat} g`, {
+      action: { label: "Undo", onClick: () => setSettings({ targets: prev }) },
       duration: 5000,
     });
   };
@@ -486,6 +502,7 @@ export default function App() {
         onGoal={(goal) => setSettings({ goal })}
         onApply={applyTargets}
         onEstimate={saveEstimate}
+        split={{ pct: store.settings.macroPct, rule: store.settings.proteinRule }}
       />
     );
   } else if (v.tab === "today") {
@@ -512,6 +529,7 @@ export default function App() {
         onOpenMenu={(meal) => nav({ tab: "today", screen: "mealmenu", meal, d: 1 })}
         onOpenWeek={() => nav({ tab: "today", screen: "week", d: 1 })}
         onOpenNutrients={() => nav({ tab: "today", screen: "nutrients", d: 1 })}
+        weekSummary={weekLine(store.logs, today, store.settings.targets.kcal)}
         onCloseOverlay={back}
         logsFor={(date) => store.logs[date] || emptyDayLogs()}
         onUpdateEntry={(date, meal, id, patch) => updateLogEntry(date, meal, id, patch)}

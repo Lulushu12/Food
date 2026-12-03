@@ -3,6 +3,7 @@ import { dayTotals } from "./food.js";
 import { RESTAURANT_FOODS } from "./recipes/restaurant.js";
 import { GOALS } from "./tdee.js";
 import { cleanPct } from "./targets.js";
+import { APPEARANCE_DEFAULT, cleanAppearance } from "./themes.js";
 
 export const STORAGE_KEY = "calories-v1";
 
@@ -37,6 +38,11 @@ export function defaults() {
       // null: macro targets entered in grams. {protein, carbs, fat}: entered
       // as % of the calorie target; targets holds the grams worked out from it.
       macroPct: null,
+      // Which split template the % mode started from ("custom" once edited).
+      macroPreset: "balanced",
+      // How a proposal sets protein: "bw" from body weight, "pct" from the split.
+      proteinRule: "bw",
+      appearance: { ...APPEARANCE_DEFAULT },
       updatedAt: 0,
     },
   };
@@ -220,6 +226,9 @@ export function normalize(store) {
     },
     goal: GOALS.some((g) => g.id === s.goal) ? s.goal : "maintain",
     macroPct: cleanPct(s.macroPct),
+    macroPreset: typeof s.macroPreset === "string" ? s.macroPreset : "balanced",
+    proteinRule: s.proteinRule === "pct" ? "pct" : "bw",
+    appearance: cleanAppearance(s.appearance),
   };
 
   const tombstones = { foods: cleanStamps(store.tombstones?.foods), templates: cleanStamps(store.tombstones?.templates) };
