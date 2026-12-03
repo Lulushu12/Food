@@ -55,7 +55,7 @@ function ThemePicker({ mode, value, onPick }) {
 import EnergyCard from "./EnergyCard.jsx";
 import { CSV_TABLES, exportCsv } from "./csv.js";
 
-export default function SettingsView({ store, today, onRestore, setSettings, onApplyTargets }) {
+export default function SettingsView({ store, today, onRestore, setSettings, onApplyTargets, formula, onSetup }) {
   const { targets, country, microTargets, water, macroPct, macroPreset, proteinRule } = store.settings;
   const appearance = cleanAppearance(store.settings.appearance);
   const setLook = (patch) => setSettings({ appearance: { ...appearance, ...patch } });
@@ -151,7 +151,12 @@ export default function SettingsView({ store, today, onRestore, setSettings, onA
       </div>
 
       <h2>Daily targets</h2>
-      <p className="hint small">Leave a target at 0 if you'd rather not track it.</p>
+      <p className="hint small">
+        Leave a target at 0 if you'd rather not track it. Not sure where to start?{" "}
+        <button type="button" className="linkbtn inline" onClick={onSetup}>
+          {store.settings.profile ? "Redo the setup" : "Work it out for me"}
+        </button>
+      </p>
       <div className="card">
         <SettingRow label="Calories (kcal)">
           <NumInput value={targets.kcal} onChange={(v) => setTarget("kcal", v)} min={0} max={9000} step={50} label="Calorie target" />
@@ -329,6 +334,8 @@ export default function SettingsView({ store, today, onRestore, setSettings, onA
         onGoal={(goal) => setSettings({ goal })}
         onApply={onApplyTargets}
         split={{ pct: macroPct, rule: proteinRule }}
+        formula={formula}
+        onSetup={onSetup}
       />
 
       <h2>Food search</h2>

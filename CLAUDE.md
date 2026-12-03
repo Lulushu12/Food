@@ -45,6 +45,17 @@ To call these hosts from a cloud session, the session must run in the
 "Life Architecture suite" environment, which allows `world.openfoodfacts.org`
 and `search.openfoodfacts.org`; the Default environment blocks them.
 
+## Calorie needs
+
+Two sources, in this order. The guided setup (`SetupView.jsx`, maths in
+`src/needs.js`: Mifflin-St Jeor times an activity factor from the kind of
+day plus workouts per week) gives a starting estimate; it opens by itself on
+first launch when there's no calorie target, and is reachable from Today,
+Settings and This week. The adaptive estimate (`src/tdee.js`, from logged
+intake and the weight trend) replaces it once there are enough days and
+weigh-ins, and This week shows how far apart they were. Suggestions never go
+below 1,200 kcal. The setup asks no medical questions, by the user's choice.
+
 ## Look and feel
 
 Colours come from `src/themes.js` (4 light and 5 dark themes, picked in
