@@ -47,6 +47,8 @@ export function defaults() {
       // Answers from the guided setup (needs.js), and whether it was offered.
       profile: null,
       setupSeen: false,
+      // Days between backup reminders on Today; 0 turns them off.
+      backupEvery: 7,
       updatedAt: 0,
     },
   };
@@ -235,6 +237,7 @@ export function normalize(store) {
     appearance: cleanAppearance(s.appearance),
     profile: cleanProfile(s.profile),
     setupSeen: !!s.setupSeen,
+    backupEvery: [0, 7, 14].includes(Number(s.backupEvery)) ? Number(s.backupEvery) : 7,
   };
 
   const tombstones = { foods: cleanStamps(store.tombstones?.foods), templates: cleanStamps(store.tombstones?.templates) };

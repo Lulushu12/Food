@@ -7,6 +7,7 @@ import { MACROS, MACRO_PRESETS, pctFromGrams, targetsFor, bodyWeightProtein } fr
 import { THEMES, cleanAppearance } from "./themes.js";
 import { goalById } from "./tdee.js";
 import { weightSummary } from "./weight.js";
+import { REMINDER_CHOICES } from "./backupReminder.js";
 
 // A row of radio chips.
 function Choice({ label, value, options, onPick }) {
@@ -377,6 +378,20 @@ export default function SettingsView({ store, today, onRestore, setSettings, onA
       </div>
 
       <h2>Backup</h2>
+      <div className="card">
+        <SettingRow label="Remind me">
+          <Choice
+            label="Backup reminder"
+            value={store.settings.backupEvery}
+            options={REMINDER_CHOICES}
+            onPick={(backupEvery) => setSettings({ backupEvery })}
+          />
+        </SettingRow>
+        <p className="hint small">
+          Your log lives only on this device. A backup is a file you keep somewhere else, like your computer. To restore,
+          import it on any device: it's merged with what's there, nothing is overwritten.
+        </p>
+      </div>
       <BackupPanel
         data={store}
         onRestore={onRestore}

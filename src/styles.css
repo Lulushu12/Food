@@ -1359,3 +1359,14 @@ h2 {
   font-weight: 700;
   color: var(--accent2);
 }
+
+/* Backup reminder on Today */
+.backupnudge p {
+  margin: 0 0 10px;
+  line-height: 1.4;
+}
+.backupnudge-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
