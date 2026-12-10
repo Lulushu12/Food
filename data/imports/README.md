@@ -8,7 +8,7 @@ Raw recipe exports waiting to be merged into `src/recipes/catalog.json`. Nothing
 playlist "Cooking" (167 videos), built on his PC in `~/Claude Code/mancare/` (SQLite `recipes.db`).
 
 - 38 entries are already in the catalog (`catalog_id` is set; matched by video URL).
-- 190 more are cookable (`kind = "recipe"`), 18 partial, 11 with no recipe; the rest are tips, ideas,
+- 192 more are cookable (`kind = "recipe"`), 17 partial, 10 with no recipe; the rest are tips, ideas,
   reviews, drinks or non-cooking videos.
 - `ingredients` and `method` are plain text (one line per item/step), in the original language.
   Converting to the catalog's structured `ingredients` (qty/unit/item) and adding `macros` is still to do.
@@ -16,4 +16,4 @@ playlist "Cooking" (167 videos), built on his PC in `~/Claude Code/mancare/` (SQ
 - Text sources: captions, YouTube descriptions, carousel slides, audio transcripts (whisper) or YouTube
   subtitles, author comments, and three creators' websites (see `recipe_source` and `notes`).
 
-`mancare-incomplete.md` lists the 29 entries still missing a full recipe, with links.
+`mancare-incomplete.md` lists the 27 entries still missing a full recipe, with links.
