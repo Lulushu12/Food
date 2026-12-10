@@ -17,3 +17,14 @@ playlist "Cooking" (167 videos), built on his PC in `~/Claude Code/mancare/` (SQ
   subtitles, author comments, and three creators' websites (see `recipe_source` and `notes`).
 
 `mancare-incomplete.md` lists the 27 entries still missing a full recipe, with links.
+
+## Status (2026-12-10)
+
+Converted and added to `src/recipes/catalog.json`: 178 recipes (collection and status `saved`),
+following `CONVERSION-SPEC.md`. Left out: the 38 already in the catalog, 11 held back because they
+can't be cooked from what's given yet and 2 duplicates (both listed in `held-during-conversion.md`),
+plus everything not marked `recipe`. Names stay in the original language; caption-style titles got a
+plain dish name. `macrosBy` is `stated`, `partly-stated` (creator's kcal/protein kept, the rest
+estimated) or `claude-estimate`; `stepsBy` is `source` or `video` (written from the voice-over).
+Recipes whose source gives few or no amounts carry the tag `no-amounts`.
+
