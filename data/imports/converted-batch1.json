@@ -1,0 +1,3939 @@
+[
+ {
+  "id": "butter-chicken-meal-prep",
+  "importId": 5,
+  "name": "Butter chicken (weekly meal prep)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "chicken",
+   "indian",
+   "high-protein",
+   "meal-prep",
+   "no-amounts"
+  ],
+  "servings": 4,
+  "timeMin": 30,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "chicken breast",
+    "note": "cut in strips then cubes"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pepper"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "smoked paprika"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "turmeric"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "garam masala"
+   },
+   {
+    "qty": 2,
+    "unit": "clove",
+    "item": "garlic",
+    "note": "crushed"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "ginger",
+    "note": "a little"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "Greek yogurt",
+    "note": "marinade"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "Greek yogurt",
+    "note": "for the sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "rice"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "onion",
+    "note": "finely chopped"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "butter"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "oil"
+   },
+   {
+    "qty": 400,
+    "unit": "ml",
+    "item": "tomato sauce (passata)"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "cooking cream"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "parsley"
+   }
+  ],
+  "steps": [
+   "Season the chicken with salt, pepper, smoked paprika, turmeric and garam masala; add garlic, ginger and 100 g Greek yogurt and marinate (5 minutes is fine).",
+   "Put rice on to boil.",
+   "Cook the chicken in a little oil in a hot pan, then remove.",
+   "In the same pan cook butter and onion until soft, add 400 ml tomato sauce and season as before.",
+   "After 2 minutes add Greek yogurt and the chicken; cook 2 more minutes, then add cooking cream and parsley.",
+   "Serve with rice. Portions it into meals for the week."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 550,
+   "protein": 55,
+   "carbs": 48,
+   "fat": 13
+  },
+  "macrosBy": "stated",
+  "notes": "From @slash_cutandcook on Instagram. Stated: 550 kcal, 55 g protein, 48 g carbs, 13 g fat per portion; most quantities are only in the video. The source gives few or no amounts, so the amounts behind the macros are guesses.",
+  "sources": [
+   "https://www.instagram.com/reel/DdqgaAriu3s/"
+  ],
+  "review": [
+   "Servings not stated (weekly meal prep); 4 guessed",
+   "Most quantities only in the video, so most ingredients have no amount"
+  ]
+ },
+ {
+  "id": "dough-wrapped-burger-bomb",
+  "importId": 12,
+  "name": "Dough-wrapped burger bomb",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "beef",
+   "american",
+   "oven",
+   "high-protein",
+   "no-amounts"
+  ],
+  "servings": 4,
+  "timeMin": 45,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "burger dough",
+    "note": "or pizza/bread dough"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "beef patties",
+    "note": "2 layers"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "cheese slices"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "burger sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pickles"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "caramelised onion"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "bell pepper"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "egg yolk"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sesame seeds"
+   }
+  ],
+  "steps": [
+   "Drape the dough over a bowl. Layer cheese, a patty, sauce, pickles, caramelised onion and bell pepper, then more meat and cheese.",
+   "Close the dough, pinch the bottom shut and flip onto a tray.",
+   "Brush with egg yolk and sprinkle sesame seeds.",
+   "Bake at 360 F (180 C) for about 25 minutes, until golden."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 876,
+   "protein": 41,
+   "carbs": 68,
+   "fat": 49
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @jordan_the_stallion8 on Instagram. No quantities given; amounts are shown only in the video.",
+  "sources": [
+   "https://www.instagram.com/reel/DaOvXfysYtG/"
+  ],
+  "review": [
+   "No quantities in the source; servings (4) guessed",
+   "Macros assume about 500 g dough, 500 g 20% beef, 6 cheese slices and 60 g burger sauce"
+  ]
+ },
+ {
+  "id": "sheet-pan-party-burgers",
+  "importId": 16,
+  "name": "Sheet-pan party burgers with homemade buns",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "beef",
+   "american",
+   "oven"
+  ],
+  "servings": 12,
+  "timeMin": 150,
+  "ingredients": [
+   {
+    "qty": 100,
+    "unit": "ml",
+    "item": "lapte călduț",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 480,
+    "unit": "ml",
+    "item": "apă călduță",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 14,
+    "unit": "g",
+    "item": "drojdie uscată",
+    "note": "2 plicuri"
+   },
+   {
+    "qty": 30,
+    "unit": "g",
+    "item": "zahăr",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "ouă",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 800,
+    "unit": "g",
+    "item": "făină pentru pizza",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "făină 000",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 25,
+    "unit": "g",
+    "item": "sare",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 80,
+    "unit": "g",
+    "item": "unt moale",
+    "note": "pentru chifle"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "gălbenușuri",
+    "note": "pentru uns"
+   },
+   {
+    "qty": 30,
+    "unit": "g",
+    "item": "montana lichidă/lapte",
+    "note": "pentru uns"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "susan"
+   },
+   {
+    "qty": 500,
+    "unit": "g",
+    "item": "carne tocată de vită (20% grăsime)",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": 3,
+    "unit": "pc",
+    "item": "cepe mari",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "felii de cheddar",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "unt",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "ulei",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sare",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "piper",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "ketchup",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sos de burger",
+    "note": "sau alte sosuri preferate"
+   }
+  ],
+  "steps": [
+   "Amestecă ouăle, laptele, apa călduță, zahărul și drojdia. Presară puțină făină deasupra și lasă 10 minute, până când drojdia se activează.",
+   "Adaugă cele două tipuri de făină, sarea și untul moale. Frământă la robot, mai întâi cu paleta, apoi cu cârligul, până obții un aluat elastic. Va fi lipicios, dar după dospire va deveni mult mai ușor de manevrat.",
+   "Unge un vas cu ulei si pune aluatul, acoperă și lasă la dospit până își dublează volumul.",
+   "Unge blatul cu puțin ulei și împarte aluatul în 12 bucăți egale. Modelează biluțe și așază-le într-o tavă. Lasă-le din nou la dospit până își dublează volumul.",
+   "Unge chiflele cu un amestec de gălbenuș și smântână, presară susan și coace la 200°C timp de aproximativ 25 de minute, până devin rumene. Imediat după coacere, unge-le cu puțin unt pentru un plus de savoare.",
+   "Încinge bine tigaia, adaugă puțin ulei și rumenește carnea în bucățele mici, la foc mare. Condimentează cu sare și piper, apoi scoate-o din tigaie.",
+   "Taie ceapa mărunt și gătește-o în unt, la foc mic, până devine aurie și dulce. Opțional, adaugă puțin zahăr brun la final.",
+   "Taie chiflele pe jumătate și așază baza lor în tavă. Adaugă ketchup, un strat de cheddar, carnea rumenită, ceapa caramelizată, sos de burger, încă un strat de cheddar și partea de sus a chiflelor.",
+   "Pune tava în cupt"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 632,
+   "protein": 24,
+   "carbs": 64,
+   "fat": 31
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @kitchenaffairyt on Instagram. Makes 12 buns (90-100 g each); the caption continues in the comments.",
+  "sources": [
+   "https://www.instagram.com/reel/DaDrQWsRnC9/"
+  ],
+  "review": [
+   "Last step is cut off (\"Pune tava în cupt\"); oven time and temperature continue in the comments",
+   "Servings taken as 12 (one burger per bun)",
+   "Macros assume about 12 cheddar slices (240 g) and 100 g each of ketchup and burger sauce"
+  ]
+ },
+ {
+  "id": "air-fryer-pasta-chips",
+  "importId": 17,
+  "name": "Pasta chips (air fryer)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "snack",
+  "tags": [
+   "instagram",
+   "snack",
+   "air-fryer",
+   "vegetarian",
+   "no-amounts"
+  ],
+  "servings": 2,
+  "timeMin": 30,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pasta",
+    "note": "boiled first"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "olive oil"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "seasoning of choice",
+    "note": "salty, or cinnamon-sugar for sweet"
+   }
+  ],
+  "steps": [
+   "Boil the pasta, drain, toss with a little olive oil and your seasoning.",
+   "Air fry at 200 C for about 15 minutes (author's comment), until crunchy.",
+   "Good with a dip; texture is like Doritos."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 240,
+   "protein": 7,
+   "carbs": 36,
+   "fat": 8
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @not.velche on Instagram. Air fryer time from the author's comment. The source gives few or no amounts, so the amounts behind the macros are guesses.",
+  "sources": [
+   "https://www.instagram.com/reel/DX4etR2MQu5/"
+  ],
+  "review": [
+   "No quantities in the source; servings and macros assume 100 g dry pasta and 1 tbsp olive oil for 2"
+  ]
+ },
+ {
+  "id": "protein-breakfast-taco-boats",
+  "importId": 21,
+  "name": "Protein breakfast taco boats",
+  "collection": "saved",
+  "status": "saved",
+  "category": "breakfast",
+  "tags": [
+   "instagram",
+   "breakfast",
+   "mexican",
+   "oven",
+   "meal-prep",
+   "low-calorie"
+  ],
+  "servings": 8,
+  "timeMin": 35,
+  "ingredients": [
+   {
+    "qty": 6,
+    "unit": "pc",
+    "item": "medium eggs"
+   },
+   {
+    "qty": 160,
+    "unit": "g",
+    "item": "diced ham"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "plum tomatoes"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "spinach"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "taco boats"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "taco seasoning"
+   },
+   {
+    "qty": 300,
+    "unit": "g",
+    "item": "low fat cottage cheese"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "salsa"
+   },
+   {
+    "qty": 136,
+    "unit": "g",
+    "item": "low fat cheddar"
+   }
+  ],
+  "steps": [
+   "Oven 180°C",
+   "Mix everything except boats and cheese",
+   "Fill boats evenly",
+   "Top with cheese",
+   "Bake 20–25 mins"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 260,
+   "protein": 21,
+   "carbs": 24,
+   "fat": 10
+  },
+  "macrosBy": "stated",
+  "notes": "From @louishowardpt on Instagram (recipe by @davefellfitness). Stated: 260 cals, 21g protein, 24g carbs, 10g fat per boat. Keeps 4 days in the fridge and freezes well.",
+  "sources": [
+   "https://www.instagram.com/reel/DT8VfWhiIfB/"
+  ],
+  "review": [
+   "Number of boats not stated; 8 assumed (one pack), which roughly matches 260 kcal per boat",
+   "Input kcal was null but the caption states all four macros per boat"
+  ]
+ },
+ {
+  "id": "cowboy-butter",
+  "importId": 23,
+  "name": "Cowboy butter (steak sauce)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "sauce",
+  "tags": [
+   "instagram",
+   "sauce",
+   "vegetarian"
+  ],
+  "servings": 6,
+  "timeMin": 10,
+  "ingredients": [
+   {
+    "qty": 6,
+    "unit": "tbsp",
+    "item": "butter"
+   },
+   {
+    "qty": 4,
+    "unit": "clove",
+    "item": "garlic",
+    "note": "4-5, minced"
+   },
+   {
+    "qty": 0.5,
+    "unit": "pc",
+    "item": "lemon",
+    "note": "juice"
+   },
+   {
+    "qty": 0.5,
+    "unit": "tbsp",
+    "item": "lemon zest"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "Dijon mustard"
+   },
+   {
+    "qty": 0.5,
+    "unit": "tsp",
+    "item": "cayenne"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "paprika"
+   },
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "fresh parsley"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "chives"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "chili flakes"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "thyme"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pepper"
+   }
+  ],
+  "steps": [
+   "Cook the steaks and let them rest.",
+   "Melt the butter with the garlic, lemon juice, lemon zest, salt, pepper, paprika, cayenne and Dijon mustard; stir.",
+   "Add chili flakes, thyme, chives and parsley; stir again. Spoon over the steak."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 110,
+   "protein": 0,
+   "carbs": 2,
+   "fat": 12
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @alfskitchen_ on Instagram. A compound butter sauce to spoon over steak.",
+  "sources": [
+   "https://www.instagram.com/reel/DT6aZUMAb-k/"
+  ],
+  "review": [
+   "Servings not stated; 6 guessed (1 tbsp butter each)",
+   "Added \"juice of 1/2 a lemon\" from the caption (missing from the ingredients field)",
+   "\"2. Tbsp fresh parsley\" read as 2 tbsp"
+  ]
+ },
+ {
+  "id": "chicken-tikka-masala-rice-flatbreads",
+  "importId": 26,
+  "name": "Chicken tikka masala with rice and flatbreads",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "chicken",
+   "indian",
+   "high-protein"
+  ],
+  "servings": 5,
+  "timeMin": 90,
+  "ingredients": [
+   {
+    "qty": 900,
+    "unit": "g",
+    "item": "pulpe de pui dezosate"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "cepe"
+   },
+   {
+    "qty": 20,
+    "unit": "g",
+    "item": "unt"
+   },
+   {
+    "qty": 3,
+    "unit": "tbsp",
+    "item": "ulei"
+   },
+   {
+    "qty": 3,
+    "unit": "tbsp",
+    "item": "iaurt"
+   },
+   {
+    "qty": 4,
+    "unit": "tsp",
+    "item": "pastă concentrată de roșii"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "ghimbir răzuit",
+    "note": "sau pastă de ghimbir"
+   },
+   {
+    "qty": 6,
+    "unit": "clove",
+    "item": "usturoi"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "Garam Masala"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "paprika"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "chimion"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "turmeric"
+   },
+   {
+    "qty": 3,
+    "unit": "tsp",
+    "item": "sare"
+   },
+   {
+    "qty": 400,
+    "unit": "g",
+    "item": "roșii cuburi"
+   },
+   {
+    "qty": 400,
+    "unit": "ml",
+    "item": "stock de pui",
+    "note": "sau apă"
+   },
+   {
+    "qty": 100,
+    "unit": "ml",
+    "item": "smântână de gătit"
+   },
+   {
+    "qty": 0.5,
+    "unit": "tsp",
+    "item": "scorțișoară"
+   },
+   {
+    "qty": 0.5,
+    "unit": "pc",
+    "item": "lămâie",
+    "note": "zeamă"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "zahăr"
+   },
+   {
+    "qty": 280,
+    "unit": "g",
+    "item": "flour",
+    "note": "flatbreads"
+   },
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "warm water",
+    "note": "flatbreads"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "dry yeast",
+    "note": "flatbreads"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "sugar",
+    "note": "flatbreads"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "oil",
+    "note": "flatbreads"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "salt",
+    "note": "flatbreads, 1-2 tsp"
+   },
+   {
+    "qty": 20,
+    "unit": "g",
+    "item": "butter",
+    "note": "flatbreads, to brush"
+   },
+   {
+    "qty": 3,
+    "unit": "clove",
+    "item": "garlic",
+    "note": "flatbreads, to brush"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "parsley",
+    "note": "flatbreads, to brush"
+   },
+   {
+    "qty": 185,
+    "unit": "g",
+    "item": "basmati",
+    "note": "1 cup; saffron rice"
+   },
+   {
+    "qty": 600,
+    "unit": "ml",
+    "item": "water",
+    "note": "saffron rice"
+   },
+   {
+    "qty": 50,
+    "unit": "ml",
+    "item": "hot water",
+    "note": "saffron rice"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "onion",
+    "note": "saffron rice"
+   },
+   {
+    "qty": 15,
+    "unit": "g",
+    "item": "butter",
+    "note": "saffron rice"
+   },
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "oil",
+    "note": "saffron rice"
+   },
+   {
+    "qty": 0.5,
+    "unit": "tsp",
+    "item": "saffron",
+    "note": "saffron rice"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "salt",
+    "note": "saffron rice"
+   }
+  ],
+  "steps": [
+   "Am tăiat pulpele de pui în bucăți mai mici. Într-un castron am pus iaurtul, o linguriță de paprika, una de Garam Masala, una de sare, una de chimion, una de turmeric, una de ghimbir, două de sos concentrat de roșii, scorțişoara și trei căței de usturoi pisați. Am pus pulpele de pui în compozitia obținută și am amestecat. Am lăsat pulpele la marinat până când m-am ocupat de aluatul pentru lipii.",
+   "Într-o tigaie încăpătoare am pus untul și uleiul. Când s-au încălzit, am adăugat bucățile de pui pe care le-am rumenit frumos pe ambele părți.",
+   "Am scos puiul și în aceeași tigaie am adăugat cepele tăiate fâșii. Am călit pentru 5 minute și apoi am adăugat o linguriță pastă de ghimbir, două lingurițe de pastă concentrată de roșii și trei căței de usturoi pisați.",
+   "Am călit pentru două minute și am adăugat restul condimentelor, roşiile cuburi, stock ul de pui și zeama de lămâie. Am lăsat totul la fiert pentru aproximativ 15 minute.",
+   "Am adăugat smântâna de gătit și cu un mixer vertical am transformat compoziția obținută într-un sos, am pus în el puiul rumenit și am mai lăsat pe foc pentru 5 minute.",
+   "Flatbreads: proof yeast with sugar in the warm water 5-7 min; add flour, salt, then oil; knead, rise until doubled. Divide in 6, roll out, cook in a pan on medium-low; brush with melted butter, garlic and parsley.",
+   "Rice: soak saffron in 50 ml hot water; fry onion in butter and oil 5 min, add washed rice and salt for 2 min; add 2.5 cups water + saffron water, boil, then low heat 10 min; cover off the heat to absorb; stir in parsley."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 971,
+   "protein": 47,
+   "carbs": 91,
+   "fat": 46
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @trusca_simona on Instagram. Serves 4-5 with saffron rice and 6 flatbreads; the flatbread and rice parts come from the comments.",
+  "sources": [
+   "https://www.instagram.com/reel/DS3Cb0BCEEu/"
+  ],
+  "review": [
+   "\"4-5 porții\": used 5 servings",
+   "Dropped the \"Continuarea în comentarii.\" line from the steps",
+   "Cups converted to ml for the rice (1 cup basmati = 240 ml, 2.5 cups water = 600 ml); 200 g warm water kept in g as written"
+  ]
+ },
+ {
+  "id": "high-protein-chicken-calzone",
+  "importId": 29,
+  "name": "High-protein chicken calzone",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "chicken",
+   "italian",
+   "high-protein",
+   "oven"
+  ],
+  "servings": 2,
+  "timeMin": 35,
+  "ingredients": [
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "chicken breasts"
+   },
+   {
+    "qty": 40,
+    "unit": "g",
+    "item": "cream cheese"
+   },
+   {
+    "qty": 40,
+    "unit": "g",
+    "item": "mozzarella"
+   },
+   {
+    "qty": 3,
+    "unit": "slice",
+    "item": "ham"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "medium tomato"
+   },
+   {
+    "qty": 10,
+    "unit": "g",
+    "item": "Parmesan"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pepper"
+   }
+  ],
+  "steps": [
+   "Blend chicken and flatten on parchment then add cream cheese, tomato, ham and mozzarella.",
+   "Fold it over, top with Parmesan and oven bake 200c for 25 mins"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 381,
+   "protein": 57,
+   "carbs": 4,
+   "fat": 15
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @loch.collins on Instagram (recipe by @tastyiri_en). Blended chicken is used as the 'dough'.",
+  "sources": [
+   "https://www.instagram.com/reel/DR20FY0E3hW/"
+  ],
+  "review": [
+   "Servings not stated; 2 guessed (one calzone from 2 chicken breasts, about 400 g)",
+   "Dropped the \"9/10 - don't knock it til you try it\" line and the creator credit line"
+  ]
+ },
+ {
+  "id": "sheet-pan-chicken-kefta-wraps",
+  "importId": 31,
+  "name": "Sheet-pan chicken kefta wraps",
+  "collection": "saved",
+  "status": "saved",
+  "category": "lunch",
+  "tags": [
+   "instagram",
+   "chicken",
+   "middle-eastern",
+   "oven",
+   "high-protein"
+  ],
+  "servings": 6,
+  "timeMin": 75,
+  "ingredients": [
+   {
+    "qty": 800,
+    "unit": "g",
+    "item": "ground chicken",
+    "note": "700-900 g; for the kefta"
+   },
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "tomato paste",
+    "note": "for the kefta"
+   },
+   {
+    "qty": 8,
+    "unit": "clove",
+    "item": "garlic",
+    "note": "minced"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "smoked paprika"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "cumin"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "salt"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "black pepper"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "turmeric"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "garlic powder"
+   },
+   {
+    "qty": 80,
+    "unit": "ml",
+    "item": "fresh parsley",
+    "note": "chopped"
+   },
+   {
+    "qty": 80,
+    "unit": "ml",
+    "item": "fresh cilantro",
+    "note": "chopped, optional"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "large yellow onion",
+    "note": "or 2 medium; grated + squeezed dry"
+   },
+   {
+    "qty": 4,
+    "unit": "tbsp",
+    "item": "olive oil",
+    "note": "on top before baking"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "garlic heads",
+    "note": "for the roasted garlic"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "olive oil",
+    "note": "for the roasted garlic"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "salt",
+    "note": "for the roasted garlic"
+   },
+   {
+    "qty": 0.5,
+    "unit": "pc",
+    "item": "large red onion",
+    "note": "thinly sliced; for the salad"
+   },
+   {
+    "qty": 240,
+    "unit": "ml",
+    "item": "cherry tomatoes",
+    "note": "quartered; for the salad"
+   },
+   {
+    "qty": 60,
+    "unit": "ml",
+    "item": "fresh parsley",
+    "note": "chopped; for the salad"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "salt",
+    "note": "for the salad"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "pepper",
+    "note": "for the salad"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "sumac",
+    "note": "for the salad"
+   },
+   {
+    "qty": 0.5,
+    "unit": "pc",
+    "item": "lemon",
+    "note": "juice; for the salad"
+   },
+   {
+    "qty": 60,
+    "unit": "ml",
+    "item": "mayo",
+    "note": "for the sauce"
+   },
+   {
+    "qty": 60,
+    "unit": "ml",
+    "item": "Greek yogurt",
+    "note": "for the sauce"
+   },
+   {
+    "qty": 0.5,
+    "unit": "pc",
+    "item": "lemon",
+    "note": "juice; for the sauce"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "paprika",
+    "note": "for the sauce"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "pepper",
+    "note": "for the sauce"
+   },
+   {
+    "qty": 6,
+    "unit": "pc",
+    "item": "lavash or pita",
+    "note": "from the method"
+   }
+  ],
+  "steps": [
+   "Preheat oven to 400°F (205°C). Slice the tops off two garlic heads, drizzle with olive oil and salt, wrap in foil, and roast for 45–60 minutes until golden and soft. While the garlic roasts, prep the kefta.",
+   "Grate the onion, squeeze out all liquid with paper towel or cheesecloth. (This prevents watery kefta.) In a large bowl, combine chicken, tomato paste, minced garlic, spices, parsley, cilantro (if using), and the grated onion. Mix with your hands for 2–3 minutes until sticky and well combined.",
+   "Spread onto the sheet pan in a 1/2-inch (1.25 cm) thick rectangle. With a knife, score into 1-inch strips (2.5 cm). Drizzle evenly with 4 tbsp olive oil.",
+   "Bake for 12–15 minutes, then broil 2–5 minutes until golden and slightly crisp on top.",
+   "While baking, toss onion, tomatoes, parsley, salt, pepper, sumac, and lemon juice in a bowl.",
+   "Squeeze roasted garlic cloves into a bowl, mash, then mix with mayo, yogurt, lemon juice, paprika, and pepper until smooth.",
+   "On lavash or pita, slather sauce, add 1–2 strips of chicken kefta, top with salad. Roll tight. For extra magic, crisp the wrap in a lightly oiled skillet for 1-2 mins per side."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 609,
+   "protein": 33,
+   "carbs": 49,
+   "fat": 31
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @recipeincaption on Instagram. Kefta baked on a sheet pan, served in lavash or pita with a sumac salad and roasted garlic paprika sauce.",
+  "sources": [
+   "https://www.instagram.com/reel/DS0sSPiEg2b/"
+  ],
+  "review": [
+   "Servings not stated; 6 wraps guessed",
+   "Ground chicken given as 1.5-2 lbs (700-900 g); used 800 g",
+   "Added 6 lavash/pita from the method (not in the ingredient list)",
+   "Left out the sauce's \"roasted garlic cloves\" line, since it is the roasted garlic made above"
+  ]
+ },
+ {
+  "id": "garlic-chicken-one-pan-pasta",
+  "importId": 40,
+  "name": "Garlic chicken one-pan pasta",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "pasta",
+   "italian",
+   "high-protein"
+  ],
+  "servings": 6,
+  "timeMin": 40,
+  "ingredients": [
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "olive oil"
+   },
+   {
+    "qty": 680,
+    "unit": "g",
+    "item": "chicken breast"
+   },
+   {
+    "qty": 340,
+    "unit": "g",
+    "item": "mafaldine pasta"
+   },
+   {
+    "qty": 4,
+    "unit": "tbsp",
+    "item": "butter"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "dried shallots"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "Italian seasoning",
+    "note": "+ more for the chicken"
+   },
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "flour"
+   },
+   {
+    "qty": 120,
+    "unit": "ml",
+    "item": "chicken broth"
+   },
+   {
+    "qty": 720,
+    "unit": "ml",
+    "item": "heavy cream"
+   },
+   {
+    "qty": 120,
+    "unit": "ml",
+    "item": "shredded parmesan"
+   },
+   {
+    "qty": 60,
+    "unit": "ml",
+    "item": "reserved pasta water"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "garlic powder"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "roasted garlic",
+    "note": "1 bulb, optional"
+   }
+  ],
+  "steps": [
+   "Cook the pasta al dente; reserve 1/4 cup water.",
+   "Season the chicken with salt, garlic powder and Italian seasoning; sear in olive oil about 5 minutes per side, then cover on lower heat 10-12 minutes to 165 F; rest.",
+   "In the same pan melt butter, bloom the shallots and Italian seasoning 1 minute, stir in flour to a paste.",
+   "Whisk in broth, then cream; simmer gently until slightly thick; stir in parmesan (and mashed roasted garlic).",
+   "Toss in the pasta, loosening with pasta water; add the sliced chicken.",
+   "Keep the heat low once the cream is in."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 907,
+   "protein": 40,
+   "carbs": 51,
+   "fat": 60
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @meatlicious on Instagram; the written recipe is on the meatlicious Substack (creamy garlic chicken parmesan pasta).",
+  "sources": [
+   "https://www.instagram.com/reel/DSlet2mkaAT/"
+  ],
+  "review": [
+   "Servings not stated; 6 guessed",
+   "Recipe taken from the author's website, not the caption",
+   "Converted lb/oz/cups (1.5 lb chicken = 680 g, 12 oz pasta = 340 g, 3 cups cream = 720 ml)"
+  ]
+ },
+ {
+  "id": "zero-carb-cheesy-garlic-flatbread",
+  "importId": 41,
+  "name": "Zero-carb cheesy garlic flatbread",
+  "collection": "saved",
+  "status": "saved",
+  "category": "bread",
+  "tags": [
+   "instagram",
+   "bread",
+   "high-protein",
+   "oven"
+  ],
+  "servings": 1,
+  "timeMin": 20,
+  "ingredients": [
+   {
+    "qty": 130,
+    "unit": "g",
+    "item": "egg whites",
+    "note": "4 large"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "shredded cheese, light mozzarella or tasty"
+   },
+   {
+    "qty": 8,
+    "unit": "g",
+    "item": "garlic powder",
+    "note": "1 tbsp"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "dried oregano"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "chilli flakes"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pepper"
+   }
+  ],
+  "steps": [
+   "Whip egg whites to stiff peaks.",
+   "Gently fold through cheese, garlic powder and spices.",
+   "Spread into a flat round on baking paper.",
+   "Bake in the oven at 200°C, 400°F for 12 to 15 minutes until set and golden."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 290,
+   "protein": 38,
+   "carbs": 2,
+   "fat": 16
+  },
+  "macrosBy": "stated",
+  "notes": "From @mattwest_roadtoaesthetics on Instagram (recipe by steakandbuttergal). Stated per flatbread: 290 kcal, P 38 g, C 2 g, F 16 g.",
+  "sources": [
+   "https://www.instagram.com/reel/DSeawVDj7Km/"
+  ],
+  "review": []
+ },
+ {
+  "id": "chipotle-chicken-thighs",
+  "importId": 48,
+  "name": "15-minute chipotle chicken thighs",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "chicken",
+   "mexican",
+   "high-protein",
+   "low-calorie"
+  ],
+  "servings": 3,
+  "timeMin": 15,
+  "ingredients": [
+   {
+    "qty": 6,
+    "unit": "pc",
+    "item": "boneless chicken thighs",
+    "note": "4-8"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "olive oil",
+    "note": "drizzle, as needed"
+   },
+   {
+    "qty": 2,
+    "unit": "clove",
+    "item": "garlic",
+    "note": "finely chopped"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "honey",
+    "note": "small drizzle"
+   },
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "chili in adobo sauce",
+    "note": "heaping; adjust for spice"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "lime",
+    "note": "juice, freshly squeezed"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "cumin powder"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "garlic powder"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "onion powder"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "flaky salt",
+    "note": "generous"
+   }
+  ],
+  "steps": [
+   "Mix the chicken thighs with all the marinade ingredients; marinate in the fridge as long as you can.",
+   "Cook in a pan about 3 minutes per side, or (his preference, juicier) in a preheated air fryer for about 20 minutes.",
+   "Good in burritos, bowls or nachos."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 351,
+   "protein": 44,
+   "carbs": 10,
+   "fat": 14
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @marcus.costanzo on Instagram; ingredients from the caption, method from the video.",
+  "sources": [
+   "https://www.instagram.com/reel/DEeToz_y4zh/"
+  ],
+  "review": [
+   "\"4-8 thighs\": used 6 (~110 g each) and 3 servings of 2 thighs, guessed",
+   "Olive oil 'as needed': assumed 1 tbsp for macros"
+  ]
+ },
+ {
+  "id": "cheese-stuffed-garlic-naan",
+  "importId": 52,
+  "name": "Cheese-stuffed garlic naan",
+  "collection": "saved",
+  "status": "saved",
+  "category": "bread",
+  "tags": [
+   "instagram",
+   "bread",
+   "indian",
+   "vegetarian",
+   "no-amounts"
+  ],
+  "servings": 4,
+  "timeMin": 120,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "flour"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sugar"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "butter",
+    "note": "melted"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "Greek yogurt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "yeast"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "water"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "cheese (mozzarella)"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "garlic butter",
+    "note": "for brushing"
+   }
+  ],
+  "steps": [
+   "Mix flour, sugar, salt, melted butter, Greek yogurt, yeast and water; knead into a ball and let it rise.",
+   "Split into 4, roll out, add cheese, wrap it up and rest 30 minutes.",
+   "Roll out gently and cook in a preheated dry pan; brush with garlic butter."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 438,
+   "protein": 16,
+   "carbs": 51,
+   "fat": 19
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @kwokspots on Instagram; the full recipe with amounts is on kwokspots.com.",
+  "sources": [
+   "https://www.instagram.com/reel/DDmvalwuw_y/"
+  ],
+  "review": [
+   "No quantities given: all ingredients left as 'to taste'",
+   "Macros assume ~250 g flour, 100 g yogurt, 20 g butter, 120 g mozzarella, 30 g garlic butter for 4 naan",
+   "Time estimated (rise not stated)"
+  ]
+ },
+ {
+  "id": "kurtoskalacs-chimney-cake",
+  "importId": 58,
+  "name": "Kürtőskalács (chimney cake) at home",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dessert",
+  "tags": [
+   "instagram",
+   "dessert",
+   "hungarian",
+   "oven",
+   "vegetarian"
+  ],
+  "servings": 4,
+  "timeMin": 170,
+  "ingredients": [
+   {
+    "qty": 240,
+    "unit": "ml",
+    "item": "warm milk",
+    "note": "1 cup"
+   },
+   {
+    "qty": 7,
+    "unit": "g",
+    "item": "dry yeast",
+    "note": "1 sachet"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sugar",
+    "note": "a little"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "butter",
+    "note": "a little"
+   },
+   {
+    "qty": 375,
+    "unit": "g",
+    "item": "flour",
+    "note": "3 cups"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "egg"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "oil"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "melted butter (or egg)",
+    "note": "for coating"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sugar",
+    "note": "for coating"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "ground walnuts",
+    "note": "optional"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "coconut",
+    "note": "optional"
+   }
+  ],
+  "steps": [
+   "Dissolve yeast, sugar and butter in the warm milk; add flour, egg and salt and knead to a smooth dough. Oil, cover and prove 1.5-2 hours.",
+   "Split in two, roll out and cut into long strips.",
+   "Wrap an empty Pringles tube (or a can) in foil, oil it and wind the strips around it.",
+   "Brush with melted butter, roll in sugar and bake standing upright at 180 C for 20-30 minutes.",
+   "Brush with butter again; roll in nuts or coconut if you like. About 3 lei each."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 609,
+   "protein": 14,
+   "carbs": 98,
+   "fat": 18
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @fritzzfood on Instagram, baked on a foil-wrapped can; makes 2 chimney cakes at about 3 lei each.",
+  "sources": [
+   "https://www.instagram.com/reel/DDy24Y7oaIo/"
+  ],
+  "review": [
+   "Makes 2 chimney cakes; servings set to 4 (half a cake each), guessed",
+   "Yeast '1 sachet' entered as 7 g",
+   "Flour 3 cups converted to 720 ml per the cup rule (about 375 g)",
+   "Macros assume ~10 g sugar and 15 g butter in the dough, 40 g butter and 80 g sugar for coating, no nuts"
+  ]
+ },
+ {
+  "id": "shakshuka-chillies",
+  "importId": 63,
+  "name": "Shakshuka (North African Cook Book)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "breakfast",
+  "tags": [
+   "instagram",
+   "breakfast",
+   "north-african",
+   "vegetarian",
+   "one-pan",
+   "low-calorie"
+  ],
+  "servings": 2,
+  "timeMin": 45,
+  "ingredients": [
+   {
+    "qty": 2,
+    "unit": "tbsp",
+    "item": "olive oil"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "red or yellow onion",
+    "note": "chopped"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "chillies (chiles)",
+    "note": "seeded and diced"
+   },
+   {
+    "qty": 3,
+    "unit": "clove",
+    "item": "garlic",
+    "note": "minced"
+   },
+   {
+    "qty": 4,
+    "unit": "pc",
+    "item": "ripe tomatoes",
+    "note": "diced"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "double concentrated tomato purée (paste)"
+   },
+   {
+    "qty": 0.33,
+    "unit": "tsp",
+    "item": "ground turmeric"
+   },
+   {
+    "qty": 0.33,
+    "unit": "tsp",
+    "item": "ground cumin"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "cayenne pepper"
+   },
+   {
+    "qty": 4,
+    "unit": "pc",
+    "item": "eggs",
+    "note": "large"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt and pepper"
+   }
+  ],
+  "steps": [
+   "Heat the oil in a large frying pan or sauté pan over a medium-high heat, add the onion and chillies (chiles), and cook for 5 minutes, stirring frequent.",
+   "Stir in the garlic and cook for about 1 min, or until aromatic.",
+   "Add the tomatoes, tomato purée (paste) and 4 tablespoons water, then season with salt and pepper and cook for 2-3 minutes.",
+   "Stir in the turmeric, cumin and cayenne pepper and add 150 ml (8 fl oz/1 cup) water.",
+   "Bring to a simmer, reduce the heat to low and simmer until saucy, 20-30 minutes. Stir in a touch more water if needed.",
+   "Make 4 spaces in the sauce. Without breaking the yolks, crack the eggs directly into the pan.",
+   "Cover with a lid and cook the eggs to the desired level of yolk runniness, 5-10 minutes.",
+   "Serve hot direct from the pan with bread."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 354,
+   "protein": 17,
+   "carbs": 21,
+   "fat": 24
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @mycomfortbakes on Instagram, from The North African Cook Book. Served with bread (not included in macros).",
+  "sources": [
+   "https://www.instagram.com/reel/C-z9fL-A0MU/"
+  ],
+  "review": [
+   "Servings not stated: guessed 2 (2 eggs each)",
+   "Added 'salt and pepper' from the caption; left out 'bread, to serve'",
+   "Split the 'turmeric/cumin cayenne' line into separate items"
+  ]
+ },
+ {
+  "id": "chicken-burritos-7-lei",
+  "importId": 64,
+  "name": "7-lei chicken burritos",
+  "collection": "saved",
+  "status": "saved",
+  "category": "lunch",
+  "tags": [
+   "instagram",
+   "meal-prep",
+   "mexican",
+   "low-calorie"
+  ],
+  "servings": 8,
+  "timeMin": 40,
+  "ingredients": [
+   {
+    "qty": 500,
+    "unit": "g",
+    "item": "carne tocata de pui"
+   },
+   {
+    "qty": 8,
+    "unit": "pc",
+    "item": "tortilla",
+    "note": "medie (60 g), câte una per burrito"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "ardei roșu",
+    "note": "mare"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "ardei verde",
+    "note": "mare"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "ceapa",
+    "note": "mare"
+   },
+   {
+    "qty": 70,
+    "unit": "g",
+    "item": "orez basmati"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "mix condimente pui"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "chilli"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sare"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "iaurt grecesc",
+    "note": "pentru sos"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "branza Philadelphia light",
+    "note": "pentru sos"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "busuioc sau pătrunjel",
+    "note": "pentru sos"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "condimentele pui",
+    "note": "pentru sos"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sare",
+    "note": "pentru sos"
+   }
+  ],
+  "steps": [
+   "Gatim legumele pana sunt moi",
+   "Gatim puiul cu condimente",
+   "Gatim orezul",
+   "Facem sosul la blender",
+   "Asamblam"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 300,
+   "protein": 23,
+   "carbs": 36,
+   "fat": 8
+  },
+  "macrosBy": "stated",
+  "notes": "From @schillercarol1 on Instagram. Stated per burrito: 300 calorii, 23 Prot, 36 Carb, 8 fats; makes 7-8 burritos.",
+  "sources": [
+   "https://www.instagram.com/reel/DALr9VCocPV/"
+  ],
+  "review": [
+   "Servings 8 chosen from '7-8 burrito'",
+   "Caption lists '1 tortilla medie (60gr)'; scaled to 8 (one per burrito)",
+   "Ingredients taken from the caption; the ingredients field was incomplete"
+  ]
+ },
+ {
+  "id": "potato-sandwich-low-carb",
+  "importId": 72,
+  "name": "2-ingredient potato sandwich (low carb)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "lunch",
+  "tags": [
+   "instagram",
+   "snack",
+   "italian",
+   "high-protein",
+   "oven",
+   "low-calorie"
+  ],
+  "servings": 2,
+  "timeMin": 30,
+  "ingredients": [
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "patata",
+    "note": "media"
+   },
+   {
+    "qty": 80,
+    "unit": "g",
+    "item": "formaggio grattugiato"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "formaggio fresco spalmabile",
+    "note": "ripieno (facoltativo)"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "salmone affumicato",
+    "note": "ripieno (facoltativo)"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "rucola",
+    "note": "ripieno (facoltativo)"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pomodorini",
+    "note": "ripieno (facoltativo)"
+   }
+  ],
+  "steps": [
+   "Lava le patate e con l’aiuto di una mandolina ricavane delle fette sottili; risciacqua le patate in acqua fredda, fin quando l’acqua non rimarrà trasparente.",
+   "A questo punto asciuga le patate e dai forma alle tue “piadine”!",
+   "Su una teglia foderata, fai un primo strato con le patate ed un secondo strato con il formaggio.",
+   "Cuoci in forno preriscaldato ventilato a 180 gradi per 15-20 minuti, oppure in friggitrice ad aria a 170 gradi per 13 minuti circa.",
+   "Una volta cotta la base, lasciala intiepidire, ribaltala e farcisci: formaggio spalmabile su tutta la lunghezza, rucola, pomodorini e salmone!",
+   "Chiudi su se stesso, ed il gioco è fatto! Non ti resta che portare in tavola, credimi, non ne rimarranno neanche le briciole!"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 290,
+   "protein": 33,
+   "carbs": 17,
+   "fat": 10
+  },
+  "macrosBy": "stated",
+  "notes": "From @giuseppe_healthy on Instagram. Stated per sandwich: 16.9CHO/9.9F/33.4P/290cal.",
+  "sources": [
+   "https://www.instagram.com/reel/DAA9ghkof8U/"
+  ],
+  "review": [
+   "Input category Snacks, but a filled sandwich main: category set to lunch",
+   "Dropped the leaked 'Ripieno (facoltativo)' header from the method",
+   "Stated macros rounded from decimals"
+  ]
+ },
+ {
+  "id": "kinder-crepe-gluten-free",
+  "importId": 90,
+  "name": "2-minute breakfast cake (gluten free)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "breakfast",
+  "tags": [
+   "instagram",
+   "breakfast",
+   "italian",
+   "vegetarian"
+  ],
+  "servings": 1,
+  "timeMin": 10,
+  "ingredients": [
+   {
+    "qty": 60,
+    "unit": "g",
+    "item": "mix farina gluten free"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "uovo"
+   },
+   {
+    "qty": 125,
+    "unit": "ml",
+    "item": "latte vegetale"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "cacao"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "olio",
+    "note": "per la padella"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "barretta Kinder",
+    "note": "per farcire"
+   }
+  ],
+  "steps": [
+   "Unisce in una ciotola la farina l’uovo ed a filo aggiungi il latte.",
+   "A parte versa un po’ di impasto e mescola con un cucchiaino di cacao.",
+   "Scalda dell’olio in una padella e crea una spirale con l’impasto al cacao, quindi verso sopra anche l’impasto normale.",
+   "Lascia cuocere la crêpe per tre minuti, poi girala e finisci la cottura per altri due minuti.",
+   "Farcisci con una barretta Kinder et voilà!"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 489,
+   "protein": 14,
+   "carbs": 63,
+   "fat": 20
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @giorgiapaino on Instagram; a gluten-free cocoa-swirl crêpe filled with a Kinder bar (caption also in English).",
+  "sources": [
+   "https://www.instagram.com/reel/CqyImGAoCMQ/"
+  ],
+  "review": [
+   "Method empty: steps taken from the Italian caption",
+   "Added oil and Kinder bar from the steps (not in the ingredient list); macros assume ~5 g oil and one 21 g bar",
+   "Servings guessed as 1"
+  ]
+ },
+ {
+  "id": "pui-sos-alb-mozzarella-cartofi",
+  "importId": 91,
+  "name": "Chicken breast in white sauce with mozzarella & potatoes",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "chicken",
+   "romanian",
+   "high-protein",
+   "oven",
+   "no-amounts"
+  ],
+  "servings": 4,
+  "timeMin": 45,
+  "ingredients": [
+   {
+    "qty": 4,
+    "unit": "slice",
+    "item": "piept de pui"
+   },
+   {
+    "qty": 4,
+    "unit": "pc",
+    "item": "cartofi",
+    "note": "3-4"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sare",
+    "note": "condimente"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "piper",
+    "note": "condimente"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "boia dulce",
+    "note": "condimente"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "boia iute",
+    "note": "condimente"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "rozmarin",
+    "note": "condimente"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "ulei de masline"
+   },
+   {
+    "qty": 200,
+    "unit": "ml",
+    "item": "smantana de gatit"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "rosii cherry",
+    "note": "câteva"
+   },
+   {
+    "qty": 2,
+    "unit": "clove",
+    "item": "usturoi"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "mozzarella"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pătrunjel sau baby spanac",
+    "note": "optional"
+   }
+  ],
+  "steps": [
+   "Incepem prin a taia cartofii pe care ii condimentam si ii coacem in cuptor cam 30 de minute.",
+   "Intre timp prajim pieptul de pui condimentat si el cam 5 minute pe fiecare parte, depinde de grosime.",
+   "Dupa ce e gata, il scoatem pe o farfurie si adaugam usturoiul si rosiile cherry.",
+   "Dupa 2 minute, punem si smantana de gatit, condimentam si lasam cam 5 minute.",
+   "Apoi adaugam puiul, cartofii si mozzarella. Punem capacul si mai lasam 5 minute.",
+   "La sfarsit, optional punem putin patrunjel, iar rezultatul este un deliciu!"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 523,
+   "protein": 39,
+   "carbs": 35,
+   "fat": 24
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @linaliciously on Instagram. The source gives few or no amounts, so the amounts behind the macros are guesses.",
+  "sources": [
+   "https://www.instagram.com/reel/CsEf3yFIOVD/"
+  ],
+  "review": [
+   "Servings 4 guessed from 4 chicken slices",
+   "No amounts for oil, mozzarella or cherry tomatoes: macros assume ~125 g per chicken slice, 4 potatoes, 2 tbsp oil, 125 g mozzarella, 150 g tomatoes, 18% cooking cream"
+  ]
+ },
+ {
+  "id": "12-minute-homemade-ramen",
+  "importId": 94,
+  "name": "12-minute homemade ramen",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "soup",
+   "japanese",
+   "one-pan",
+   "no-amounts"
+  ],
+  "servings": 2,
+  "timeMin": 12,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "oil"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "frozen peppers and onions"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "shredded carrots",
+    "note": "a handful"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "frozen ginger",
+    "note": "cube"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "spinach",
+    "note": "a big handful"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "chicken broth"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sriracha"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "soy sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "Thai wheat noodles"
+   }
+  ],
+  "steps": [
+   "Sauté the peppers, onions, carrots and ginger in oil; add the spinach.",
+   "Add broth, sriracha and soy sauce; bring to a boil.",
+   "Add the noodles and cook a few minutes. One pot, 12 minutes."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 460,
+   "protein": 15,
+   "carbs": 77,
+   "fat": 9
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @sara.kahn on Instagram; uses Trader Joe's Thai wheat noodles. The source gives few or no amounts, so the amounts behind the macros are guesses.",
+  "sources": [
+   "https://www.instagram.com/reel/CwoYmXrRZAM/"
+  ],
+  "review": [
+   "No amounts given; servings guessed as 2",
+   "Macros assume ~180 g dry noodles, 1 tbsp oil, 750 ml broth, 150 g frozen peppers/onions, 40 g carrots, 60 g spinach"
+  ]
+ },
+ {
+  "id": "salmon-pasta",
+  "importId": 99,
+  "name": "Salmon pasta",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "pasta",
+   "italian",
+   "low-calorie",
+   "no-amounts"
+  ],
+  "servings": 2,
+  "timeMin": 25,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "fresh tagliatelle",
+    "note": "eggs + flour, or bought"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "fresh salmon",
+    "note": "small cubes"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "cajun seasoning"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "lime juice"
+   },
+   {
+    "qty": 0.5,
+    "unit": "pc",
+    "item": "onion"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "cherry tomatoes"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "fresh garlic"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "plant-based cooking cream"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "fresh basil"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "parmigiano"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "tomato paste"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "parsley"
+   }
+  ],
+  "steps": [
+   "Season the salmon cubes with cajun and lime and pan-fry.",
+   "Boil the pasta 2-3 minutes.",
+   "Sauce: cook onion, tomatoes and garlic; add salt, cooking cream, basil, parmesan, tomato paste and parsley.",
+   "Add the salmon and pasta and mix."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 310,
+   "protein": 22,
+   "carbs": 32,
+   "fat": 10
+  },
+  "macrosBy": "partly-stated",
+  "notes": "From @nicolas_aesthetics on Instagram. Stated: 310 kcal per portion; protein, carbs and fat estimated. The source gives few or no amounts, so the amounts behind the macros are guesses.",
+  "sources": [
+   "https://www.instagram.com/reel/C5dM1mMIXCI/"
+  ],
+  "review": [
+   "No quantities given except 1/2 onion",
+   "Servings guessed as 2",
+   "Protein/carbs/fat estimated without amounts"
+  ]
+ },
+ {
+  "id": "pan-flatbreads",
+  "importId": 101,
+  "name": "Homemade pan flatbreads with cheese",
+  "collection": "saved",
+  "status": "saved",
+  "category": "bread",
+  "tags": [
+   "instagram",
+   "bread",
+   "romanian",
+   "vegetarian"
+  ],
+  "servings": 4,
+  "timeMin": 35,
+  "ingredients": [
+   {
+    "qty": 500,
+    "unit": "g",
+    "item": "flour",
+    "note": "about half a bag"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "salt"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "baking powder",
+    "note": "1 sachet, about 10 g"
+   },
+   {
+    "qty": 240,
+    "unit": "ml",
+    "item": "warm water"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "oil"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "oil",
+    "note": "for the pan"
+   }
+  ],
+  "steps": [
+   "Mix flour, salt and baking powder; add warm water and oil.",
+   "Stir, then knead by hand about 5 minutes.",
+   "Make 2 thick or 4 thinner rounds.",
+   "Cook in a lightly oiled pan, 3 minutes per side on low heat."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 508,
+   "protein": 13,
+   "carbs": 95,
+   "fat": 8
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @fritzzfood on Instagram. About 3.5 lei each.",
+  "sources": [
+   "https://www.instagram.com/reel/C6ZRfKNO6WM/"
+  ],
+  "review": [
+   "Title mentions cheese but no cheese is in the ingredients or method",
+   "Baking powder sachet entered as 1 pc",
+   "Servings set to 4 (the thinner option; 2 if thick)"
+  ]
+ },
+ {
+  "id": "chicken-drumsticks-with-potatoes",
+  "importId": 122,
+  "name": "Chicken drumsticks with potatoes (Barbosu)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "instagram",
+   "chicken",
+   "romanian",
+   "oven",
+   "no-amounts"
+  ],
+  "servings": 4,
+  "timeMin": 50,
+  "ingredients": [
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "chicken drumsticks"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "pepper"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "honey",
+    "note": "for the sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "soy sauce",
+    "note": "for the sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "chili",
+    "note": "finely chopped; for the sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "ketchup",
+    "note": "a little; for the sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "rice vinegar",
+    "note": "or lemon juice/vinegar; for the sauce"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "oil"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "small potatoes",
+    "note": "halved"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "carrot"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "garlic"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "parsley"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "green onion"
+   }
+  ],
+  "steps": [
+   "Season the drumsticks with salt and pepper; mix honey, soy, chili, ketchup and rice vinegar for the sauce.",
+   "Fry the drumsticks in oil on both sides; remove.",
+   "Fry the potatoes and carrot with salt and pepper until nearly done; add garlic and parsley.",
+   "Return the chicken, pour the sauce over everything and bake 10-15 minutes.",
+   "Finish with green onion."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 545,
+   "protein": 34,
+   "carbs": 42,
+   "fat": 26
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From @barbosuoficial on Instagram. The source gives few or no amounts, so the amounts behind the macros are guesses.",
+  "sources": [
+   "https://www.instagram.com/reel/C8R-VlMKoWQ/"
+  ],
+  "review": [
+   "Most quantities not given",
+   "Servings guessed as 4; macros assume about 8 drumsticks (1 kg) and 800 g potatoes"
+  ]
+ },
+ {
+  "id": "lipii-din-zucchini",
+  "importId": 132,
+  "name": "Lipii cu dovlecel",
+  "collection": "saved",
+  "status": "saved",
+  "category": "bread",
+  "tags": [
+   "youtube",
+   "bread",
+   "vegetarian",
+   "low-calorie"
+  ],
+  "servings": 6,
+  "timeMin": 20,
+  "ingredients": [
+   {
+    "qty": 300,
+    "unit": "g",
+    "item": "zucchini"
+   },
+   {
+    "qty": 3,
+    "unit": "pc",
+    "item": "ouă"
+   },
+   {
+    "qty": 25,
+    "unit": "g",
+    "item": "ovăz"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "sare"
+   }
+  ],
+  "steps": [
+   "Blend → compoziție → tigaie antiaderentă → foc mediu → 2–3 min pe fiecare parte"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 45,
+   "protein": 3,
+   "carbs": 2,
+   "fat": 3,
+   "fiber": 0.5
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Bogdan Tirziu. Stated per lipie (of 6): ~45 kcal, ~3 g protein, ~2 g carbs (~0.5 g fibre), ~2.5 g fat; serve with cream cheese and salmon, chicken and vegetables, or yogurt and fruit.",
+  "sources": [
+   "https://www.youtube.com/watch?v=2PHUuaUIK1c"
+  ],
+  "review": [
+   "Steps taken from the one-line arrow method in the caption",
+   "Stated fat 2.5 g rounded to 3",
+   "Dropped serving suggestions from the ingredient list"
+  ]
+ },
+ {
+  "id": "placinte-proteice-cu-branza",
+  "importId": 169,
+  "name": "Plăcintă light cu brânză",
+  "collection": "saved",
+  "status": "saved",
+  "category": "bread",
+  "tags": [
+   "youtube",
+   "bread",
+   "vegetarian",
+   "oven",
+   "low-calorie"
+  ],
+  "servings": 10,
+  "timeMin": 130,
+  "ingredients": [
+   {
+    "qty": 500,
+    "unit": "g",
+    "item": "făină de ovăz sau hrișcă",
+    "note": "pentru aluat"
+   },
+   {
+    "qty": 600,
+    "unit": "g",
+    "item": "iaurt grecesc 2%",
+    "note": "pentru aluat"
+   },
+   {
+    "qty": 12,
+    "unit": "g",
+    "item": "drojdie uscată",
+    "note": "pentru aluat"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "sare",
+    "note": "pentru aluat"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "zahăr",
+    "note": "pentru aluat"
+   },
+   {
+    "qty": 50,
+    "unit": "ml",
+    "item": "apă călduță",
+    "note": "~50 ml, dacă e nevoie"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "ou",
+    "note": "opțional, pentru aluat"
+   },
+   {
+    "qty": 1,
+    "unit": "tbsp",
+    "item": "ulei de măsline",
+    "note": "opțional, pentru aluat"
+   },
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "telemea",
+    "note": "pentru umplutură; mai slabă"
+   },
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "cremă de brânză light",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "mărar",
+    "note": "1 legătură; pentru umplutură"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "piper",
+    "note": "pentru umplutură"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "ou",
+    "note": "opțional, pentru umplutură"
+   }
+  ],
+  "steps": [
+   "Amesteci drojdia + zahărul + puțină apă călduță. Lași 5–10 min până face spumă.",
+   "Amesteci făina de ovăz + sare. Adaugi iaurtul + drojdia activată (și ou + ulei dacă folosești).",
+   "Frămânți 5–7 minute. Trebuie să fie ușor lipicios, dar modelabil. Dacă e prea tare → mai pui puțină apă; dacă e prea moale → mai pui puțină făină de ovăz.",
+   "Acoperi și lași 60–90 min. Nu o să crească ca un aluat clasic → e normal (ovăz = gluten zero).",
+   "Zdrobești telemeaua, amesteci cu crema de brânză, adaugi mărar + piper.",
+   "Împarți aluatul în 10 bile. Întinzi fiecare bucată, pui umplutură în mijloc, închizi și aplatizezi ușor.",
+   "Varianta ideală: cuptor 180°C, 20–25 minute. Le ungi cu ou deasupra pentru crustă frumoasă.",
+   "Varianta rapidă: tigaie antiaderentă, foc mic-mediu, 4–5 min / parte."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 271,
+   "protein": 19,
+   "carbs": 28,
+   "fat": 10,
+   "fiber": 4.5
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Bogdan Tirziu. Stated per plăcintă (makes 10): ~271 kcal, ~18–20 g protein, ~28 g carbs (~4–5 g fibre), ~9–11 g fat (~3–4 g saturated).",
+  "sources": [
+   "https://www.youtube.com/watch?v=F2cxsGPo7kU"
+  ],
+  "review": [
+   "Ingredients field was garbled; full list (incl. filling) taken from the caption",
+   "Stated ranges converted to midpoints (protein 19, fat 10, fibre 4.5)",
+   "Bunch of dill entered as 1 pc",
+   "Sub-bullets merged into sentences per step"
+  ]
+ },
+ {
+  "id": "salata-cu-ton-ou-avocado",
+  "importId": 174,
+  "name": "Salată cu ton pentru prânz",
+  "collection": "saved",
+  "status": "saved",
+  "category": "lunch",
+  "tags": [
+   "youtube",
+   "fish",
+   "high-protein"
+  ],
+  "servings": 1,
+  "timeMin": 15,
+  "ingredients": [
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "conservă ton"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "ou",
+    "note": "fiert"
+   },
+   {
+    "qty": 50,
+    "unit": "g",
+    "item": "avocado"
+   },
+   {
+    "qty": 30,
+    "unit": "g",
+    "item": "ceapă roșie"
+   },
+   {
+    "qty": 70,
+    "unit": "g",
+    "item": "salată verde"
+   },
+   {
+    "qty": 5,
+    "unit": "g",
+    "item": "ulei măsline"
+   },
+   {
+    "qty": 10,
+    "unit": "g",
+    "item": "muștar"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "zeamă lămâie"
+   }
+  ],
+  "steps": [
+   "Combine salad leaves, a whole can of tuna, avocado, a boiled egg, olive oil, red onion, a little mustard and lemon juice."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 410,
+   "protein": 44,
+   "carbs": 10,
+   "fat": 22
+  },
+  "macrosBy": "partly-stated",
+  "notes": "From the YouTube channel MARCO FIT. Stated: about 390-410 kcal and ~42-46 g protein; carbs and fat estimated.",
+  "sources": [
+   "https://www.youtube.com/watch?v=HFR3tR1YiW8"
+  ],
+  "review": [
+   "Protein range 42-46 g set to 44; kcal 410 from the kcal field (range 390-410)",
+   "Lemon juice added from the caption; promo line dropped"
+  ]
+ },
+ {
+  "id": "low-cal-carrot-cake",
+  "importId": 179,
+  "name": "Fat-loss carrot cake",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dessert",
+  "tags": [
+   "youtube",
+   "dessert",
+   "vegetarian",
+   "oven",
+   "low-calorie"
+  ],
+  "servings": 9,
+  "timeMin": 90,
+  "ingredients": [
+   {
+    "qty": 300,
+    "unit": "g",
+    "item": "low-fat cottage cheese",
+    "note": "cake"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "large eggs",
+    "note": "cake"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "egg whites",
+    "note": "cake"
+   },
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "carrot",
+    "note": "finely grated; cake"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "oat flour",
+    "note": "blend whole oats; cake"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "baking powder",
+    "note": "cake"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "vanilla extract",
+    "note": "cake"
+   },
+   {
+    "qty": 2.5,
+    "unit": "tsp",
+    "item": "cinnamon",
+    "note": "2.5-3 tsp; cake"
+   },
+   {
+    "qty": 0.5,
+    "unit": "tsp",
+    "item": "ground ginger",
+    "note": "cake"
+   },
+   {
+    "qty": 0.25,
+    "unit": "tsp",
+    "item": "nutmeg",
+    "note": "cake"
+   },
+   {
+    "qty": 0.25,
+    "unit": "tsp",
+    "item": "salt",
+    "note": "cake"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sweetener",
+    "note": "liquid or powder; cake"
+   },
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "light cream cheese",
+    "note": "frosting"
+   },
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "0% Greek yogurt",
+    "note": "frosting"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "vanilla extract",
+    "note": "frosting"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sweetener",
+    "note": "liquid or powder; frosting"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "salt",
+    "note": "frosting"
+   }
+  ],
+  "steps": [
+   "Preheat the oven to 350°F/175°C. Lightly grease a 9x9 baking dish with a quick spray.",
+   "Blend the cottage cheese, eggs, egg whites, oat flour, baking powder, vanilla, spices, salt and sweetener until smooth. DO NOT be shy with the sweetener, it NEEDS it.",
+   "Fold in the grated carrot by hand. Don't blend it in.",
+   "Spread evenly into the dish. Bake 28-35 min, start checking at 25. The centre should be set with moist crumbs.",
+   "Cool completely.",
+   "Mix all the frosting ingredients until smooth and sweeten to taste. Spread over the cooled cake and cut into 9 big squares.",
+   "Store in the fridge up to 4 days."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 160,
+   "protein": 13,
+   "carbs": 15,
+   "fat": 5
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Madelaine Rascan. Stated per square (makes 9): 160 calories, 13g protein, 15g carbs, 5g fat.",
+  "sources": [
+   "https://www.youtube.com/watch?v=IkCpOQtWlpE"
+  ],
+  "review": [
+   "Dropped closing comment lines from the method"
+  ]
+ },
+ {
+  "id": "high-protein-carrot-cake",
+  "importId": 181,
+  "name": "High Protein Carrot Cake",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dessert",
+  "tags": [
+   "youtube",
+   "dessert",
+   "vegetarian",
+   "oven",
+   "low-calorie"
+  ],
+  "servings": 8,
+  "timeMin": 45,
+  "ingredients": [
+   {
+    "qty": 170,
+    "unit": "g",
+    "item": "oats"
+   },
+   {
+    "qty": 95,
+    "unit": "g",
+    "item": "protein powder"
+   },
+   {
+    "qty": 120,
+    "unit": "g",
+    "item": "carrots",
+    "note": "grated"
+   },
+   {
+    "qty": 125,
+    "unit": "g",
+    "item": "egg whites"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "flavour drops or stevia"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "almond or vanilla essence"
+   },
+   {
+    "qty": 125,
+    "unit": "ml",
+    "item": "almond milk"
+   },
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "0% Greek yoghurt"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "cinnamon"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "nutmeg"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "baking powder"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "bicarbonate of soda",
+    "note": "dash"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "0% Greek yoghurt",
+    "note": "frosting"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "lighter cream cheese",
+    "note": "frosting"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "vanilla essence",
+    "note": "frosting"
+   }
+  ],
+  "steps": [
+   "Preheat oven to 180°C.",
+   "Add the oats, protein powder, cinnamon, nutmeg, baking powder and bicarbonate of soda to a bowl.",
+   "Mix in the grated carrots, egg whites, almond milk, Greek yoghurt and flavouring.",
+   "Mixy mixy until combined.",
+   "Pour into a lined baking dish or cake tin.",
+   "Bake for 25 to 30 minutes until cooked through.",
+   "Mix together the frosting ingredients and spread over once cooled.",
+   "Optional but elite tier: Sprinkle a little sweetener over the top before serving."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 191,
+   "protein": 19,
+   "carbs": 20,
+   "fat": 4
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Louis Howard, with thanks to @sarahcattersoncoaching. Stated per serving (makes 8): 191 calories, 19g protein, 20g carbs, 4g fat.",
+  "sources": [
+   "https://www.youtube.com/watch?v=JzQAmjdSu2o"
+  ],
+  "review": [
+   "Input protein_g of 95 is wrong (it is the protein powder amount); used the caption's 19 g per serving"
+  ]
+ },
+ {
+  "id": "protein-coffee-cake",
+  "importId": 190,
+  "name": "Protein Coffee Cake",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dessert",
+  "tags": [
+   "youtube",
+   "dessert",
+   "high-protein",
+   "oven",
+   "low-calorie"
+  ],
+  "servings": 1,
+  "timeMin": 25,
+  "ingredients": [
+   {
+    "qty": 300,
+    "unit": "ml",
+    "item": "egg whites"
+   },
+   {
+    "qty": 15,
+    "unit": "g",
+    "item": "instant coffee",
+    "note": "15-20 g"
+   },
+   {
+    "qty": 50,
+    "unit": "g",
+    "item": "granulated sweetener",
+    "note": "monkfruit"
+   },
+   {
+    "qty": 60,
+    "unit": "ml",
+    "item": "hot water"
+   },
+   {
+    "qty": 20,
+    "unit": "g",
+    "item": "vanilla protein powder",
+    "note": "for the drizzle"
+   }
+  ],
+  "steps": [
+   "Preheat oven to 180°C, 355°F. Add the egg whites to a bowl and beat with an electric mixer for around 5 minutes until stiff peaks form.",
+   "In a separate bowl, mix together the instant coffee, sweetener and hot water until dissolved and slightly thickened.",
+   "Gently fold the coffee mixture into the whipped egg whites without knocking too much air out.",
+   "Pour into a lined baking dish or loaf tin and bake for 12 minutes until lightly set on top. Let cool slightly before serving.",
+   "Mix the vanilla protein powder with a dash of water until smooth and drizzle over the top before serving."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 216,
+   "protein": 46,
+   "carbs": 3,
+   "fat": 1
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Matt West. Stated per batch: 216 kcal, P 46g, C 3g, F 1g. Very high in caffeine (15-20 g instant coffee); don't eat the whole batch at once if sensitive to caffeine.",
+  "sources": [
+   "https://www.youtube.com/watch?v=N1Am3Bo2WQ0"
+  ],
+  "review": [
+   "Macros are stated per batch; servings set to 1 batch",
+   "High-caffeine warning moved from the method to notes"
+  ]
+ },
+ {
+  "id": "chocolate-brownie-balls",
+  "importId": 239,
+  "name": "Chocolate Brownie Balls",
+  "collection": "saved",
+  "status": "saved",
+  "category": "snack",
+  "tags": [
+   "youtube",
+   "dessert",
+   "vegetarian",
+   "low-calorie"
+  ],
+  "servings": 8,
+  "timeMin": 30,
+  "ingredients": [
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "high protein cottage cheese",
+    "note": "for the brownie balls"
+   },
+   {
+    "qty": 50,
+    "unit": "g",
+    "item": "smooth peanut butter",
+    "note": "for the brownie balls"
+   },
+   {
+    "qty": 20,
+    "unit": "g",
+    "item": "sugar free maple syrup",
+    "note": "for the brownie balls"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "vanilla extract",
+    "note": "for the brownie balls"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "almond flour",
+    "note": "for the brownie balls"
+   },
+   {
+    "qty": 30,
+    "unit": "g",
+    "item": "unsweetened cocoa powder",
+    "note": "for the brownie balls"
+   },
+   {
+    "qty": 80,
+    "unit": "g",
+    "item": "baking chocolate",
+    "note": "for the coating"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "coconut oil",
+    "note": "for the coating"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "sea salt",
+    "note": "for the coating"
+   }
+  ],
+  "steps": [
+   "Blend the cottage cheese, peanut butter, maple syrup and vanilla until smooth.",
+   "Add the almond flour and cocoa powder and mix until you get a thick brownie consistency.",
+   "Roll into 8 balls.",
+   "Melt your chocolate with the coconut oil and coat each ball.",
+   "Sprinkle a little sea salt over the top.",
+   "Refrigerate until the chocolate has completely set as this is where they get that unreal crunch"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 185,
+   "protein": 11,
+   "carbs": 7,
+   "fat": 13
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Stefan Bodegrajac (recipe by @nora.dora99). Stated per ball (makes 8): 185 calories | 11P | 13F | 7C.",
+  "sources": [
+   "https://www.youtube.com/watch?v=ekxe8ELZNaE"
+  ],
+  "review": [
+   "Category set to snack (protein balls) although the input category is Desserts."
+  ]
+ },
+ {
+  "id": "protein-chocolate-cream",
+  "importId": 240,
+  "name": "1-minute protein chocolate cream",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dessert",
+  "tags": [
+   "youtube",
+   "dessert",
+   "high-protein",
+   "no-cook",
+   "low-calorie"
+  ],
+  "servings": 1,
+  "timeMin": 2,
+  "ingredients": [
+   {
+    "qty": 35,
+    "unit": "g",
+    "item": "izolat proteic",
+    "note": "ciocolată sau vanilie"
+   },
+   {
+    "qty": 10,
+    "unit": "g",
+    "item": "cacao"
+   },
+   {
+    "qty": 65,
+    "unit": "ml",
+    "item": "lapte",
+    "note": "60–70 ml"
+   },
+   {
+    "qty": 1,
+    "unit": "pinch",
+    "item": "sare"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "îndulcitor",
+    "note": "opțional"
+   }
+  ],
+  "steps": [
+   "Amestecă pudra proteică + cacao",
+   "Adaugă treptat laptele",
+   "Amestecă până devine cremoasă",
+   "Ajustează consistența (mai pui puțin lapte dacă vrei mai lichid)"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 210,
+   "protein": 38,
+   "carbs": 6,
+   "fat": 3
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Bogdan Tirziu. Stated: ~210 kcal, ~38 g protein, ~6 g carbs, ~3 g fat (headline says 30 g protein); goes on pancakes, bread, oats, chia pudding or ice cream.",
+  "sources": [
+   "https://www.youtube.com/watch?v=fg42Fq3fj9c"
+  ],
+  "review": [
+   "Creator states protein as both 30 g (headline) and ~38 g (nutrition table); used 38 g, which fits 210 kcal better."
+  ]
+ },
+ {
+  "id": "frozen-chocolate-peanut-butter-bites",
+  "importId": 242,
+  "name": "Frozen Chocolate Peanut Butter Bites",
+  "collection": "saved",
+  "status": "saved",
+  "category": "snack",
+  "tags": [
+   "youtube",
+   "dessert",
+   "vegetarian",
+   "low-calorie"
+  ],
+  "servings": 5,
+  "timeMin": 90,
+  "ingredients": [
+   {
+    "qty": 200,
+    "unit": "g",
+    "item": "high protein Greek yoghurt"
+   },
+   {
+    "qty": 20,
+    "unit": "g",
+    "item": "smooth peanut butter"
+   },
+   {
+    "qty": 15,
+    "unit": "g",
+    "item": "honey"
+   },
+   {
+    "qty": 50,
+    "unit": "g",
+    "item": "Cadbury chocolate",
+    "note": "melted, for the coating"
+   },
+   {
+    "qty": 15,
+    "unit": "g",
+    "item": "crushed mixed nuts"
+   }
+  ],
+  "steps": [
+   "Mix the Greek yoghurt, peanut butter and honey together until smooth.",
+   "Spoon into 5 individual bites on a lined tray or plate.",
+   "Freeze for at least 1 hour, or until firm.",
+   "Prepare your chocolate coating, then cover each frozen yoghurt bite.",
+   "Sprinkle the crushed nuts over the top while the coating is still wet.",
+   "Pop them back into the freezer until everything has completely set.",
+   "Enjoy straight from the freezer"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 106,
+   "protein": 11,
+   "carbs": 9,
+   "fat": 5
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Stefan Bodegrajac (thanks to @kin.elevital). Stated per bite (makes 5): 106 calories | 11P | 5F | 9C.",
+  "sources": [
+   "https://www.youtube.com/watch?v=gvFruyjCWMU"
+  ],
+  "review": [
+   "Stated macros give 4P+4C+9F = 125 kcal vs 106 stated (~18% off); kept as stated.",
+   "Category set to snack (bites) although the input category is Desserts."
+  ]
+ },
+ {
+  "id": "high-protein-chicken-pizza",
+  "importId": 247,
+  "name": "High Protein Cheesy Pizza",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "youtube",
+   "bread",
+   "high-protein",
+   "one-pan"
+  ],
+  "servings": 2,
+  "timeMin": 25,
+  "ingredients": [
+   {
+    "qty": 4,
+    "unit": "pc",
+    "item": "whole eggs"
+   },
+   {
+    "qty": 250,
+    "unit": "g",
+    "item": "2% chicken breast mince"
+   },
+   {
+    "qty": 30,
+    "unit": "g",
+    "item": "whole wheat flour"
+   },
+   {
+    "qty": 80,
+    "unit": "g",
+    "item": "pizza sauce"
+   },
+   {
+    "qty": 50,
+    "unit": "g",
+    "item": "shredded mozzarella"
+   },
+   {
+    "qty": 1,
+    "unit": "tsp",
+    "item": "salt"
+   },
+   {
+    "qty": 2,
+    "unit": "tsp",
+    "item": "pizza topper seasoning"
+   }
+  ],
+  "steps": [
+   "Add the eggs, chicken mince, flour, salt and pizza seasoning to a pan and mix everything together.",
+   "Spread it evenly across the pan, cover and cook over medium heat for around 10 minutes, or until the base is golden and cooked enough to flip.",
+   "Carefully flip the whole thing over.",
+   "Spread over 80g pizza sauce and top with 50g mozzarella.",
+   "Cover again and cook on low until the cheese is melted and the chicken is completely cooked through.",
+   "Slice and enjoy!"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 404,
+   "protein": 50,
+   "carbs": 20,
+   "fat": 15
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Stefan Bodegrajac (recipe by @gskcooks2k23). Stated: whole pizza 808 calories, 99 g protein, 29 g fat, 39 g carbs; half pizza 404 calories, 50 g protein, 15 g fat, 20 g carbs.",
+  "sources": [
+   "https://www.youtube.com/watch?v=jz2yUbpguIQ"
+  ],
+  "review": [
+   "Category set to dinner (chicken-crust pizza main) although the input category is Bread & dough."
+  ]
+ },
+ {
+  "id": "homemade-deli-turkey",
+  "importId": 248,
+  "name": "Homemade deli turkey (equilibrium brine + sous vide)",
+  "collection": "saved",
+  "status": "saved",
+  "category": "lunch",
+  "tags": [
+   "youtube",
+   "chicken",
+   "meal-prep",
+   "low-calorie"
+  ],
+  "servings": 10,
+  "timeMin": 120,
+  "ingredients": [
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "bone-in turkey breast",
+    "note": "skin and bone removed"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "fresh herbs"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "salt",
+    "note": "2% of the meat's weight"
+   }
+  ],
+  "steps": [
+   "Vacuum-seal the turkey with herbs and 2% salt; fridge at least 3 days.",
+   "Sous vide 3-4 hours; chill overnight.",
+   "Slice very thin."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 115,
+   "protein": 24,
+   "carbs": 0,
+   "fat": 2
+  },
+  "macrosBy": "claude-estimate",
+  "notes": "From the YouTube channel LifebyMikeG. About 30% cheaper than store-bought deli turkey. Plus about 3 days of brining before cooking.",
+  "sources": [
+   "https://www.youtube.com/watch?v=krSH62fSmjA"
+  ],
+  "review": [
+   "No amounts given: assumed about 1 kg of turkey meat, servings guessed as 10 x 100 g.",
+   "timeMin includes the 3-day brine, sous vide and overnight chill (about 3.5 days).",
+   "Sous vide temperature not stated.",
+   "Category lunch (sliced deli meat) is a judgment call; tag 'chicken' comes from the input category though the meat is turkey."
+  ]
+ },
+ {
+  "id": "crema-somon-avocado",
+  "importId": 253,
+  "name": "Cremă proteică cu somon și avocado",
+  "collection": "saved",
+  "status": "saved",
+  "category": "lunch",
+  "tags": [
+   "youtube",
+   "fish",
+   "low-calorie"
+  ],
+  "servings": 2,
+  "timeMin": 10,
+  "ingredients": [
+   {
+    "qty": 240,
+    "unit": "g",
+    "item": "file de somon gătit"
+   },
+   {
+    "qty": 70,
+    "unit": "g",
+    "item": "avocado"
+   },
+   {
+    "qty": 80,
+    "unit": "g",
+    "item": "iaurt grecesc 2%"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "lămâie",
+    "note": "zeama"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "castravete"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sare și piper"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sos iute",
+    "note": "opțional"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "mărar proaspăt",
+    "note": "opțional"
+   }
+  ],
+  "steps": [
+   "Pune toate ingredientele într-un bol.",
+   "Amestecă foarte bine până obții o compoziție cremoasă.",
+   "Poți servi pe pâine prăjită, crackers, lipie sau cartof copt."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 278,
+   "protein": 29,
+   "carbs": 6,
+   "fat": 16,
+   "fiber": 3
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Bogdan Tirziu. Stated per portion (2 portions): 278 kcal, 29 g protein, 6 g carbs (3 g fibre), 16 g fat (~3 g saturated).",
+  "sources": [
+   "https://www.youtube.com/watch?v=l_xq3eIrltc"
+  ],
+  "review": [
+   "Lemon juice line had leaked into the method; moved to ingredients. Salt, pepper and optional items taken from the caption."
+  ]
+ },
+ {
+  "id": "cookie-dough-protein-bars",
+  "importId": 267,
+  "name": "3-ingredient cookie dough protein bars",
+  "collection": "saved",
+  "status": "saved",
+  "category": "snack",
+  "tags": [
+   "youtube",
+   "dessert",
+   "no-cook",
+   "low-calorie",
+   "vegetarian"
+  ],
+  "servings": 4,
+  "timeMin": 15,
+  "ingredients": [
+   {
+    "qty": 120,
+    "unit": "g",
+    "item": "peanut butter cereal milk whey protein powder",
+    "note": "1 cup"
+   },
+   {
+    "qty": 240,
+    "unit": "g",
+    "item": "Greek yogurt or skyr",
+    "note": "1 cup"
+   },
+   {
+    "qty": 60,
+    "unit": "ml",
+    "item": "water",
+    "note": "1/4 cup"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "mini chocolate chips",
+    "note": "optional"
+   }
+  ],
+  "steps": [
+   "Mix protein powder + yogurt until crumbly",
+   "Gradually add water until a dough forms (too dry = more water, too wet = more protein powder)",
+   "Knead into one ball",
+   "Flatten onto baking paper into a rectangle",
+   "Add choc chips if using, press in, then cut into 4 bars",
+   "Store in the fridge or freezer"
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 145,
+   "protein": 26,
+   "carbs": 9,
+   "fat": 2
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Torin Redpath. Stated per bar, without choc chips: 145 calories, 26 g protein, 9 g carbs, 2 g fat.",
+  "sources": [
+   "https://www.youtube.com/watch?v=phowR0UY89w"
+  ],
+  "review": [
+   "Brand (Ghost) and promo code dropped from the protein powder line; ingredient list completed from the caption."
+  ]
+ },
+ {
+  "id": "chorizo-breakfast-burritos",
+  "importId": 273,
+  "name": "High Protein Chorizo Breakfast Burritos",
+  "collection": "saved",
+  "status": "saved",
+  "category": "breakfast",
+  "tags": [
+   "youtube",
+   "breakfast",
+   "high-protein",
+   "meal-prep"
+  ],
+  "servings": 10,
+  "timeMin": 45,
+  "ingredients": [
+   {
+    "qty": 840,
+    "unit": "g",
+    "item": "chorizo chicken sausages",
+    "note": "10 sausages"
+   },
+   {
+    "qty": 20,
+    "unit": "pc",
+    "item": "whole eggs",
+    "note": "~1000 g"
+   },
+   {
+    "qty": 15,
+    "unit": "g",
+    "item": "garlic salt"
+   },
+   {
+    "qty": 2,
+    "unit": "g",
+    "item": "black pepper"
+   },
+   {
+    "qty": 270,
+    "unit": "g",
+    "item": "fat free cheddar"
+   },
+   {
+    "qty": 450,
+    "unit": "g",
+    "item": "fat free mozzarella"
+   },
+   {
+    "qty": 10,
+    "unit": "pc",
+    "item": "large low calorie tortillas"
+   },
+   {
+    "qty": 120,
+    "unit": "g",
+    "item": "light mayo",
+    "note": "for the chipotle mayo"
+   },
+   {
+    "qty": 30,
+    "unit": "g",
+    "item": "minced chipotle peppers",
+    "note": "for the chipotle mayo"
+   },
+   {
+    "qty": 1,
+    "unit": "pc",
+    "item": "lime",
+    "note": "squeezed, for the chipotle mayo"
+   },
+   {
+    "qty": 3,
+    "unit": "g",
+    "item": "garlic salt",
+    "note": "for the chipotle mayo"
+   },
+   {
+    "qty": 1,
+    "unit": "g",
+    "item": "smoked paprika",
+    "note": "for the chipotle mayo"
+   }
+  ],
+  "steps": [
+   "Cook skinned chicken chorizo on medium, chopping it up.",
+   "Mix the low-calorie chipotle mayo.",
+   "Whisk seasoned eggs; cook slowly on low in the same pan; melt in cheddar.",
+   "Assemble burritos, wrap in foil and freeze; reheat about 5 minutes."
+  ],
+  "stepsBy": "video",
+  "macros": {
+   "kcal": 450,
+   "protein": 50,
+   "carbs": 18,
+   "fat": 20
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Legend's_Cooking (made by @fairfiteats). Stated per burrito (makes 10): 450 calories, 50 g protein, 18 g carbs, 20 g fat; freeze in foil up to 3 months, reheat wrapped in a wet paper towel in the microwave for 5-6 minutes.",
+  "sources": [
+   "https://www.youtube.com/watch?v=suXJoaW2vMY"
+  ],
+  "review": [
+   "Freezing/reheating notes, email and links dropped from the ingredient list (reheating summarised in notes). Steps are a short summary from the video."
+  ]
+ },
+ {
+  "id": "parmesan-protein-bites",
+  "importId": 288,
+  "name": "Parmesan protein bites",
+  "collection": "saved",
+  "status": "saved",
+  "category": "snack",
+  "tags": [
+   "youtube",
+   "snack",
+   "air-fryer",
+   "low-calorie"
+  ],
+  "servings": 15,
+  "timeMin": 15,
+  "ingredients": [
+   {
+    "qty": 150,
+    "unit": "g",
+    "item": "Parmezan ras fin"
+   },
+   {
+    "qty": 2,
+    "unit": "pc",
+    "item": "albuș de ou",
+    "note": "~60 g"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "piper",
+    "note": "opțional"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "oregano",
+    "note": "opțional"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "boia",
+    "note": "opțional"
+   }
+  ],
+  "steps": [
+   "Amestecă parmezanul ras cu albușurile până obții o compoziție lipicioasă.",
+   "Formează 15 biluțe mici, compacte (important: presează bine).",
+   "Pune-le în airfryer pe hârtie de copt.",
+   "Gătește la 220°C timp de 8–10 minute, până devin aurii și crocante la exterior."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 45,
+   "protein": 4,
+   "carbs": 0,
+   "fat": 3
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Bogdan Tirziu. Stated: whole recipe ~675 kcal, ~61 g protein, ~43 g fat, ~6 g carbs; per bite (of 15) ~45 kcal, ~4 g protein, ~2.8 g fat, ~0.4 g carbs.",
+  "sources": [
+   "https://www.youtube.com/watch?v=xiwBsjZl1TY"
+  ],
+  "review": [
+   "Servings set to 15 (one bite each, as the creator's per-bite figures); fat and carbs rounded from 2.8 g and 0.4 g."
+  ]
+ },
+ {
+  "id": "paste-cremoase-cu-somon",
+  "importId": 289,
+  "name": "Paste cremoase cu somon",
+  "collection": "saved",
+  "status": "saved",
+  "category": "dinner",
+  "tags": [
+   "youtube",
+   "pasta",
+   "high-protein",
+   "oven"
+  ],
+  "servings": 4,
+  "timeMin": 30,
+  "ingredients": [
+   {
+    "qty": 300,
+    "unit": "g",
+    "item": "cremă de brânză slabă",
+    "note": "tip Philadelphia Protein"
+   },
+   {
+    "qty": 600,
+    "unit": "g",
+    "item": "somon"
+   },
+   {
+    "qty": 500,
+    "unit": "g",
+    "item": "roșii cherry"
+   },
+   {
+    "qty": 100,
+    "unit": "g",
+    "item": "spanac"
+   },
+   {
+    "qty": 180,
+    "unit": "g",
+    "item": "paste",
+    "note": "cântărite crude"
+   },
+   {
+    "qty": 45,
+    "unit": "g",
+    "item": "măsline",
+    "note": "40–50 g"
+   },
+   {
+    "qty": 3,
+    "unit": "clove",
+    "item": "usturoi",
+    "note": "3–4 căței"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "sare"
+   },
+   {
+    "qty": null,
+    "unit": "to taste",
+    "item": "piper"
+   },
+   {
+    "qty": 10,
+    "unit": "g",
+    "item": "parmezan",
+    "note": "5–10 g, opțional, la servire"
+   }
+  ],
+  "steps": [
+   "Pune toate ingredientele (fără paste) într-o tavă.",
+   "Coace la 180–190°C ~15 minute.",
+   "Fierbe pastele separat.",
+   "Amestecă totul până obții un sos cremos.",
+   "Împarte în 4 porții."
+  ],
+  "stepsBy": "source",
+  "macros": {
+   "kcal": 550,
+   "protein": 44,
+   "carbs": 40,
+   "fat": 23,
+   "fiber": 5
+  },
+  "macrosBy": "stated",
+  "notes": "From the YouTube channel Bogdan Tirziu. Stated per portion: ~520–550 kcal, ~43–45 g protein, ~40 g carbs (~4–5 g fibre), ~22–24 g fat (~5–6 g saturated); parmesan at serving adds ~20–40 kcal.",
+  "sources": [
+   "https://www.youtube.com/watch?v=y7aYjiBVT4U"
+  ],
+  "review": [
+   "Stated macros are ranges; used 550 kcal (matches the input kcal), midpoint 44 g protein, 23 g fat, 5 g fibre.",
+   "Input protein_g of 3 is wrong (taken from the parmesan line); ignored."
+  ]
+ }
+]
