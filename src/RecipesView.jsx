@@ -287,6 +287,7 @@ function RecipeDetail({ recipe, meta, defaultMeal, onBack, onLog, onEdit, onDele
           <div className="recipe-macros-head">
             <span className="flabel">Per serving</span>
             {recipe.macrosBy === "claude-estimate" && <span className="hint small">estimated</span>}
+            {recipe.macrosBy === "partly-stated" && <span className="hint small">partly estimated</span>}
           </div>
           <div className="macrorow">
             <span className="macro kcal">{Math.round(m.kcal)} kcal</span>
@@ -326,6 +327,9 @@ function RecipeDetail({ recipe, meta, defaultMeal, onBack, onLog, onEdit, onDele
       <h2>Steps</h2>
       {draft && (
         <p className="hint small draftnote">Drafted by Claude: these steps were written, not taken from a source. Mark the recipe as cooked once you've made it.</p>
+      )}
+      {recipe.stepsBy === "video" && (
+        <p className="hint small">From the video: written from the creator's voice-over, close to their words but not word for word.</p>
       )}
       <ol className="steps">
         {(recipe.steps || []).map((s, n) => (
