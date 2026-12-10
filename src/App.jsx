@@ -16,6 +16,7 @@ import WeekView from "./WeekView.jsx";
 import NutrientsView from "./NutrientsView.jsx";
 import SetupView from "./SetupView.jsx";
 import { estimateNeeds } from "./needs.js";
+import { backupDue, backupNow, snoozeBackup } from "./backupReminder.js";
 import { weightSummary } from "./weight.js";
 import FoodsView from "./FoodsView.jsx";
 import RecipesView from "./RecipesView.jsx";
@@ -167,6 +168,21 @@ export default function App() {
       duration: 6000,
     });
   };
+  // Backup reminder on Today. The tick re-reads localStorage after a backup or "Later".
+  const [backupTick, setBackupTick] = useState(0);
+  const dueBackup = backupTick >= 0 ? backupDue(store, store.settings.backupEvery) : null;
+  const runBackup = async () => {
+    const res = await backupNow(storeRef.current);
+    setBackupTick((t) => t + 1);
+    if (res === "shared" || res === "downloaded") toast("Backup saved. Keep the file somewhere off this device, like your computer.");
+    else if (res === "copied") toast("Backup copied. Paste it somewhere safe, like a note on your computer.");
+    else if (res === "failed") toast("Couldn't save the backup here. Try Settings > Backup.");
+  };
+  const laterBackup = () => {
+    snoozeBackup();
+    setBackupTick((t) => t + 1);
+  };
+
   const closeSetup = () => {
     if (!store.settings.setupSeen) setSettings({ setupSeen: true });
     back();
@@ -573,6 +589,7 @@ export default function App() {
         onOpenNutrients={() => nav({ tab: "today", screen: "nutrients", d: 1 })}
         weekSummary={weekLine(store.logs, today, store.settings.targets.kcal)}
         onSetup={openSetup}
+        backupReminder={dueBackup && todayDate === today ? { ...dueBackup, onBackup: runBackup, onLater: laterBackup } : null}
         onCloseOverlay={back}
         logsFor={(date) => store.logs[date] || emptyDayLogs()}
         onUpdateEntry={(date, meal, id, patch) => updateLogEntry(date, meal, id, patch)}

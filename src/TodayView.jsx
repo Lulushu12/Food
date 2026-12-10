@@ -29,6 +29,7 @@ export default function TodayView({
   onOpenNutrients,
   weekSummary,
   onSetup,
+  backupReminder,
   onCloseOverlay,
   logsFor,
   onUpdateEntry,
@@ -115,6 +116,25 @@ export default function TodayView({
         <button type="button" className="bigbtn quicklog" onClick={() => onAddFood(defaultMeal)}>
           + Add to {MEAL_LABELS[defaultMeal].toLowerCase()}
         </button>
+      )}
+
+      {backupReminder && (
+        <div className="card backupnudge" role="region" aria-label="Backup reminder">
+          <p>
+            {backupReminder.never
+              ? `You've been logging for ${backupReminder.days} days and haven't saved a backup yet.`
+              : `It's been ${backupReminder.days} days since your last backup.`}{" "}
+            One tap keeps your history safe if something happens to this device.
+          </p>
+          <div className="backupnudge-actions">
+            <button type="button" className="bigbtn small" onClick={backupReminder.onBackup}>
+              Back up now
+            </button>
+            <button type="button" className="linkbtn" onClick={backupReminder.onLater}>
+              Later
+            </button>
+          </div>
+        </div>
       )}
 
       {date === today && weekSummary && (
