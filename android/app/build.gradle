@@ -1,5 +1,7 @@
 apply plugin: 'com.android.application'
 
+def buildNumber = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger()
+
 android {
     namespace "io.github.lulushu12.food"
     compileSdk rootProject.ext.compileSdkVersion
@@ -7,8 +9,10 @@ android {
         applicationId "io.github.lulushu12.food"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        // CI passes its run number, so every APK has a higher versionCode than the
+        // last and Android installs it as an update; local builds stay at 1.
+        versionCode buildNumber
+        versionName "1.${buildNumber}"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
